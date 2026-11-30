@@ -15,7 +15,6 @@
 (context
  (info) @label)
 
-
 (context) @nospell
 
 (sub_context) @operator
