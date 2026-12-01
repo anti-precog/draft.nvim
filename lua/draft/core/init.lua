@@ -16,6 +16,10 @@ local function vim_setup()
 	vim.opt_local.linebreak = true
 	vim.opt_local.breakindent = true
 	vim.opt_local.conceallevel = 2
+
+	vim.opt_local.foldmethod = "expr"
+	vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+	vim.opt_local.foldlevel = 99
 end
 
 ---@return boolean config_status status of core.auto_turn_page
