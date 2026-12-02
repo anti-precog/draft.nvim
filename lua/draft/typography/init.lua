@@ -150,6 +150,10 @@ function M.init()
 			desc = "post <CR> decorate",
 		})
 	end
+
+	if typo_config.rule231 then
+		require("draft.typography.sub.231").commands()
+	end
 end
 
 return M
