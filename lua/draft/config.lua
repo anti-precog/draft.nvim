@@ -25,6 +25,7 @@ local defaults = {
 		center_asterix = true,
 		center_header = true,
 		group_frames = true,
+		rule231 = true,
 	},
 }
 
@@ -67,6 +68,7 @@ local function post_validate()
 			center_header = { M.setup.typography.center_header, "boolean", false },
 			center_asterix = { M.setup.typography.center_asterix, "boolean", false },
 			group_frames = { M.setup.typography.group_frames, "boolean", true },
+			rule231 = { M.setup.typography.rule231, "boolean", false },
 		})
 	end
 end

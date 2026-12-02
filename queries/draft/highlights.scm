@@ -1,26 +1,29 @@
 ; basic
 (text) @none
-(speech) @string
-(quote) @string
-(asterix) @label
+(speech) @markup.italic
+(quote) @markup.italic
+(asterisk) @label
 
 (paragraph) @spell
 
 ; comments
-(comment) @comment
+(comment) @string
 (comment) @nospell
 
-; context
-(context) @operator
-(context
- (info) @label)
+;(alter) @comment
 
+; context
+(context) @comment
+(context
+ (info) @module)
 (context) @nospell
 
-(sub_context) @operator
+(sub_context) @comment
 (sub_context
- (info) @label
- (#set! conceal ""))
+ (info) @module.builtin
+ (#set! conceal " "))
+(sub_context
+ (label) @comment)
 
 (sub_context) @nospell
 
