@@ -1,5 +1,6 @@
 local global = require("draft.config")
 local selected_line = require("draft.typography.line")
+local config = global.setup.typography.rule231
 
 local function is_paragraph()
 	return selected_line.text:match("^[^ \t%-_]") ~= nil
@@ -126,12 +127,12 @@ function M.try_highlight()
 		if mid_end > mid_start then
 			vim.api.nvim_buf_set_extmark(buf, ns, row, mid_start, {
 				end_col = mid_end,
-				hl_group = "@comment",
+				hl_group = config.three,
 				priority = 10,
 			})
 		end
 
-		set_word_hl(buf, ns, row, base_col, last_start, last_end, "@comment.warning", 100)
+		set_word_hl(buf, ns, row, base_col, last_start, last_end, config.one, 100)
 
 		if last_start and last_end then
 			para_last_start = base_col + last_start - 1

@@ -32,9 +32,14 @@ local defaults = {
 		center_title = true,
 		align_context = true,
 		group_frames = true,
-		rule231 = true, -- WARN: Experimental feature
+
 		dictionaries = { -- WARN: work in progress
 			--name = "path.txt",
+		},
+		rule231 = { -- WARN: Experimental feature
+			one = "@comment.warrning",
+			two = "@none",
+			three = "@comment",
 		},
 	},
 }
@@ -79,7 +84,7 @@ local function post_validate()
 			align_context = { M.setup.typography.align_context, "boolean", false },
 			center_asterisk = { M.setup.typography.center_asterisk, "boolean", false },
 			group_frames = { M.setup.typography.group_frames, "boolean", true },
-			rule231 = { M.setup.typography.rule231, "boolean", false },
+			rule231 = { M.setup.typography.rule231, { "table", "boolean" }, true },
 		})
 	end
 end
