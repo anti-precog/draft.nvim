@@ -6,7 +6,7 @@ function M.find_footer(buf_id)
 
 	for i = 0, total - 1 do
 		local line = vim.api.nvim_buf_get_lines(buf_id, i, i + 1, false)[1]
-		if line and line:find("---", 1, true) then
+		if line and line:find("~", 1, true) then
 			vim.notify(tostring(i))
 			return i -- numer linii (1-based)
 		end

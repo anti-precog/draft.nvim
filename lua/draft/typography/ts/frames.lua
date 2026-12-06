@@ -62,7 +62,7 @@ end
 
 ---@return boolean is_context check if current line represent context
 local function is_footer()
-	return selected_line.text:match("^---")
+	return selected_line.text:match("^~")
 end
 
 ---@return boolean is_context check if current line represent sub_context
