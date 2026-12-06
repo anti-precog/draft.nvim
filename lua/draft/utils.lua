@@ -1,6 +1,19 @@
 ---@class Utils
 local M = {}
 
+function M.find_footer(buf_id)
+	local total = vim.api.nvim_buf_line_count(buf_id)
+
+	for i = 0, total - 1 do
+		local line = vim.api.nvim_buf_get_lines(buf_id, i, i + 1, false)[1]
+		if line and line:find("---", 1, true) then
+			vim.notify(tostring(i))
+			return i -- numer linii (1-based)
+		end
+	end
+	return total
+end
+
 ---@param buf_id integer buffer handle
 ---@param begin_row_id integer begin row
 ---@param end_row_id integer end row

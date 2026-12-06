@@ -60,6 +60,11 @@ local function is_context()
 	return selected_line.text:match("^>")
 end
 
+---@return boolean is_context check if current line represent context
+local function is_footer()
+	return selected_line.text:match("^---")
+end
+
 ---@return boolean is_context check if current line represent sub_context
 local function is_sub_context()
 	return selected_line.text:match("^*")
@@ -73,7 +78,7 @@ local M = {}
 ---@return NextStep next_step Return true if is NOT a comment
 -- PERF: This is slower function than regex so use it as one of the last step in decorator to avoid uncecceary slower tree-sitter comunication
 function M.try_set_frame_line()
-	if is_context() then
+	if is_footer() then
 		if utils.is_insert_mode() then
 			return false
 		end

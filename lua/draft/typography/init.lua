@@ -53,6 +53,16 @@ function M.init()
 			end
 
 			decorator.clear_decoration_for_range(buf_id, top_row_id, bottom_row_id)
+
+			local lim = utils.find_footer(buf_id)
+			if top_row_id > lim then
+				return false
+			end
+
+			if bottom_row_id > lim then
+				bottom_row_id = lim
+			end
+
 			local visable_lines = utils.gather_lines(buf_id, top_row_id, bottom_row_id)
 
 			for line_nr, content in ipairs(visable_lines) do
@@ -66,6 +76,10 @@ function M.init()
 		-- INSERT mode: (vim)
 		on_line = function(_, win_id, buf_id, row_id)
 			if is_cursor_on_line(row_id) then
+				local lim = utils.find_footer(buf_id)
+				if row_id > lim then
+					return false
+				end
 				local content = utils.get_line_content(buf_id, row_id)
 				decorator.target(win_id, buf_id, row_id, content)
 				decorator.clear_decoration()
