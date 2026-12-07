@@ -3,8 +3,8 @@ local global = require("draft.config")
 local utils = require("draft.utils")
 local selected_line = require("draft.typography.line")
 
----@return boolean is_asterix check if current line represent asterix
-local function is_asterix()
+---@return boolean is_asterisk check if current line represent asterisk
+local function is_asterisk()
 	return selected_line.text:match("^%*+$")
 end
 
@@ -42,13 +42,13 @@ local function clear_line()
 	selected_line:clear(global.namespace)
 end
 
--- A submodule to decorate titles and asterixes
+-- A submodule to decorate titles and asterisks
 ---@class Headliner
 local M = {}
 
 -- Center if section
 ---@return NextStep next_step Return true if is NOT section or in insert mode
-function M.try_center_header()
+function M.try_center_title()
 	if utils.is_insert_mode() then
 		return true
 	end
@@ -61,7 +61,7 @@ end
 
 -- Center if section with line decoration reset
 ---@return NextStep next_step Return true if is NOT section
-function M.try_recenter_header()
+function M.try_recenter_title()
 	if is_section() then
 		clear_line()
 		make_center()
@@ -70,23 +70,23 @@ function M.try_recenter_header()
 	return true
 end
 
--- Center if asterix
----@return NextStep next_step Return true if is NOT asterix or in insert mode
-function M.try_center_asterix()
+-- Center if asterisk
+---@return NextStep next_step Return true if is NOT asterisk or in insert mode
+function M.try_center_asterisk()
 	if utils.is_insert_mode() then
 		return true
 	end
-	if is_asterix() then
+	if is_asterisk() then
 		make_center()
 		return false
 	end
 	return true
 end
 
--- Center if asterix with line decoration reset
----@return NextStep next_step Return true if is NOT asterix
-function M.try_recenter_asterix()
-	if is_asterix() then
+-- Center if asterisk with line decoration reset
+---@return NextStep next_step Return true if is NOT asterisk
+function M.try_recenter_asterisk()
+	if is_asterisk() then
 		clear_line()
 		make_center()
 		return false

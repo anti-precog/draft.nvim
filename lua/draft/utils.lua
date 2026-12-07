@@ -2,16 +2,15 @@
 local M = {}
 
 function M.find_footer(buf_id)
-	local total = vim.api.nvim_buf_line_count(buf_id)
+	local lines = vim.api.nvim_buf_get_lines(buf_id, 0, -1, false)
 
-	for i = 0, total - 1 do
-		local line = vim.api.nvim_buf_get_lines(buf_id, i, i + 1, false)[1]
-		if line and line:find("~", 1, true) then
-			vim.notify(tostring(i))
-			return i -- numer linii (1-based)
+	for idx, line in ipairs(lines) do
+		if vim.startswith(line, "~") then
+			return idx
 		end
 	end
-	return total
+
+	return #lines
 end
 
 ---@param buf_id integer buffer handle

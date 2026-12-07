@@ -22,8 +22,8 @@ local defaults = {
 	---@class TypographyConfig
 	typography = {
 		indent_size = 4,
-		center_asterix = true,
-		center_header = true,
+		center_asterisk = true,
+		center_title = true,
 		group_frames = true,
 	},
 }
@@ -64,8 +64,8 @@ local function post_validate()
 	if type(M.setup.typography) == "table" then
 		vim.validate({
 			indent_size = { M.setup.typography.indent_size, "number", false },
-			center_header = { M.setup.typography.center_header, "boolean", false },
-			center_asterix = { M.setup.typography.center_asterix, "boolean", false },
+			center_title = { M.setup.typography.center_title, "boolean", false },
+			center_asterisk = { M.setup.typography.center_asterisk, "boolean", false },
 			group_frames = { M.setup.typography.group_frames, "boolean", true },
 		})
 	end

@@ -38,6 +38,24 @@ end
 ---@class TypographyModule Setup for decoration_provider and post CR text formating
 local M = {}
 
+M.decorator_lim = 0
+
+function M.is_below_footer(row_id)
+	return row_id > M.decorator_lim
+end
+
+function M.attach_footer_tracker(buf_id)
+	M.decorator_lim = utils.find_footer(buf_id) - 1
+
+	vim.api.nvim_buf_attach(buf_id, false, {
+		on_lines = function(_, b, _, firstline, lastline)
+			if firstline <= M.decorator_lim or lastline <= M.decorator_lim then
+				M.decorator_lim = utils.find_footer(b) - 1
+			end
+		end,
+	})
+end
+
 -- Init module
 function M.init()
 	decorator = require("draft.typography.decorator").init()
@@ -54,13 +72,12 @@ function M.init()
 
 			decorator.clear_decoration_for_range(buf_id, top_row_id, bottom_row_id)
 
-			local lim = utils.find_footer(buf_id)
-			if top_row_id > lim then
-				return false
+			if M.is_below_footer(top_row_id) then
+				return false -- do not make any decorations below footer
 			end
 
-			if bottom_row_id > lim then
-				bottom_row_id = lim
+			if M.is_below_footer(bottom_row_id) then
+				bottom_row_id = M.decorator_lim
 			end
 
 			local visable_lines = utils.gather_lines(buf_id, top_row_id, bottom_row_id)
@@ -76,9 +93,8 @@ function M.init()
 		-- INSERT mode: (vim)
 		on_line = function(_, win_id, buf_id, row_id)
 			if is_cursor_on_line(row_id) then
-				local lim = utils.find_footer(buf_id)
-				if row_id > lim then
-					return false
+				if M.is_below_footer(row_id) then
+					return false -- do not make any decoration below footer
 				end
 				local content = utils.get_line_content(buf_id, row_id)
 				decorator.target(win_id, buf_id, row_id, content)
@@ -88,8 +104,19 @@ function M.init()
 		end,
 	})
 
+	local group = vim.api.nvim_create_augroup("draft-typography", { clear = true })
+	vim.api.nvim_create_autocmd("FileType", {
+		group = group,
+		pattern = "draft",
+		callback = function(args)
+			M.attach_footer_tracker(args.buf)
+		end,
+		desc = "attach footer tracker",
+	})
+
 	if config.has_parser then
 		vim.api.nvim_create_autocmd("FileType", {
+			group = group,
 			pattern = "draft",
 			callback = function(args)
 				vim.treesitter.start(args.buf)
@@ -99,6 +126,7 @@ function M.init()
 
 		-- HACK: Redraw again after set filetype to prevent decoraor lag on first file open
 		vim.api.nvim_create_autocmd("BufWinEnter", {
+			group = group,
 			callback = function(args)
 				if utils.is_draft_type(args.buf) then
 					vim.schedule(function()
@@ -112,8 +140,9 @@ function M.init()
 		})
 	end
 
-	if typo_config.center_asterix or typo_config.center_header then
+	if typo_config.center_asterisk or typo_config.center_title then
 		vim.api.nvim_create_autocmd("FileType", {
+			group = group,
 			pattern = "draft",
 			callback = function(args)
 				setup_post_cr_decore_mapping(args.buf)

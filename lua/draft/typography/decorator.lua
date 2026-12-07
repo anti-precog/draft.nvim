@@ -71,13 +71,13 @@ end
 function M.init()
 	-- PERF: for best performance: the fastest and next the most common steps shoud be first
 	-- reason: some of steps stops rest in the queue
-	if typo_config.center_header then
-		add_step(require("draft.typography.sub.headliner").try_center_header)
-		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_header)
+	if typo_config.center_title then
+		add_step(require("draft.typography.sub.headliner").try_center_title)
+		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_title)
 	end
-	if typo_config.center_asterix then
-		add_step(require("draft.typography.sub.headliner").try_center_asterix)
-		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_asterix)
+	if typo_config.center_asterisk then
+		add_step(require("draft.typography.sub.headliner").try_center_asterisk)
+		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_asterisk)
 	end
 	if global.has_parser and typo_config.group_frames then
 		add_step(require("draft.typography.ts.frames").try_set_frame_line)
