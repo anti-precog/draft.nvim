@@ -2,31 +2,28 @@
 (text) @none
 (speech) @string
 (quote) @string
-(asterix) @label
-
+(asterisk) @label
 (paragraph) @spell
 
-; comments
-(comment) @comment
-(comment) @nospell
+; section
+(section) @operator
+(section
+ (info) @label)
+(section) @nospell
 
 ; context
 (context) @operator
 (context
- (info) @label)
-
-(context) @nospell
-
-(sub_context) @operator
-(sub_context
  (info) @label
  (#set! conceal ""))
+(context) @nospell
 
-(sub_context) @nospell
+; label
+(label) @comment
+(label) @nospell
 
 ; header
 (name) @nospell
-
 ((prefix) @number
  (#set! conceal ""))
 

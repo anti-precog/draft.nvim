@@ -1,16 +1,17 @@
 local global = require("draft.config")
 
 local utils = require("draft.utils")
+local ts = require("draft.ts_patterns")
 local selected_line = require("draft.typography.line")
 
 ---@return boolean is_asterisk check if current line represent asterisk
 local function is_asterisk()
-	return selected_line.text:match("^%*+$")
+	return selected_line.text:match(ts.ASTERISK)
 end
 
----@return boolean is_section check if current line represent section
-local function is_section()
-	return selected_line.text:match("^_")
+---@return boolean is_title check if current line represent section
+local function is_title()
+	return selected_line.text:match(ts.TITLE)
 end
 
 local function make_center()
@@ -52,7 +53,7 @@ function M.try_center_title()
 	if utils.is_insert_mode() then
 		return true
 	end
-	if is_section() then
+	if is_title() then
 		make_center()
 		return false
 	end
@@ -62,7 +63,7 @@ end
 -- Center if section with line decoration reset
 ---@return NextStep next_step Return true if is NOT section
 function M.try_recenter_title()
-	if is_section() then
+	if is_title() then
 		clear_line()
 		make_center()
 		return false

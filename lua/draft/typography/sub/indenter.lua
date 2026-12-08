@@ -48,9 +48,9 @@ end
 -- Add an indent at the beginning of the line by regex
 ---@return NextStep next_step Always return true
 function M.try_make_indent_by_regex()
-	if is_comment() then
-		return true
-	end
+	--if is_comment() then
+	--		return true
+	--	end
 	make_indent()
 	return true
 end
