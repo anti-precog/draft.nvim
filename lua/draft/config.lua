@@ -24,6 +24,7 @@ local defaults = {
 		indent_size = 4,
 		center_asterisk = true,
 		center_title = true,
+		align_context = true,
 		group_frames = true,
 	},
 }
@@ -65,6 +66,7 @@ local function post_validate()
 		vim.validate({
 			indent_size = { M.setup.typography.indent_size, "number", false },
 			center_title = { M.setup.typography.center_title, "boolean", false },
+			align_context = { M.setup.typography.align_context, "boolean", false },
 			center_asterisk = { M.setup.typography.center_asterisk, "boolean", false },
 			group_frames = { M.setup.typography.group_frames, "boolean", true },
 		})

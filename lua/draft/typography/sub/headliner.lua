@@ -99,6 +99,17 @@ end
 
 -- Center if section with line decoration reset
 ---@return NextStep next_step Return true if is NOT section
+function M.try_reset_context()
+	if is_context() then
+		clear_line()
+		make_right()
+		return false
+	end
+	return true
+end
+
+-- Center if section with line decoration reset
+---@return NextStep next_step Return true if is NOT section
 function M.try_recenter_title()
 	if is_title() then
 		clear_line()

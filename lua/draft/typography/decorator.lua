@@ -71,8 +71,11 @@ end
 function M.init()
 	-- PERF: for best performance: the fastest and next the most common steps shoud be first
 	-- reason: some of steps stops rest in the queue
-	if typo_config.center_title then
+	if typo_config.align_context then
 		add_step(require("draft.typography.sub.headliner").try_set_context)
+		add_post_CR_step(require("draft.typography.sub.headliner").try_reset_context)
+	end
+	if typo_config.center_title then
 		add_step(require("draft.typography.sub.headliner").try_center_title)
 		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_title)
 	end
