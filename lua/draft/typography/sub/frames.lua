@@ -6,7 +6,8 @@ local selected_line = require("draft.typography.line")
 local SOLID = "─"
 local DASHED = "-"
 
-local function draw_line(type)
+---@param line_pattern string type of line
+local function draw_line(line_pattern)
 	local win_id = selected_line.win_id
 
 	local win_info = vim.fn.getwininfo(win_id)[1]
@@ -23,7 +24,7 @@ local function draw_line(type)
 		return
 	end
 
-	local fill = string.rep(type, length)
+	local fill = string.rep(line_pattern, length)
 	local col = #selected_line.text
 
 	vim.api.nvim_buf_set_extmark(selected_line.buf_id, global.namespace, selected_line.row_id, col, {
@@ -54,16 +55,12 @@ local M = {}
 ---@return NextStep next_step Return true if is NOT a comment
 -- PERF: This is slower function than regex so use it as one of the last step in decorator to avoid uncecceary slower tree-sitter comunication
 function M.try_set_frame_line()
-	if is_section() then
-		if utils.is_insert_mode() then
-			return false
-		end
+	if utils.is_insert_mode() then
+		return false
+	elseif is_section() then
 		draw_line(DASHED)
 		return false
 	elseif is_footer() then
-		if utils.is_insert_mode() then
-			return false
-		end
 		draw_line(SOLID)
 		return false
 	end

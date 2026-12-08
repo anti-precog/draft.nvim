@@ -14,6 +14,36 @@ local function is_title()
 	return selected_line.text:match(ts.TITLE)
 end
 
+---@return boolean is_context check if current line represent section
+local function is_context()
+	return selected_line.text:match(ts.CONTEXT)
+end
+
+local function make_right()
+	local win_id = selected_line.win_id
+	local win_width = vim.api.nvim_win_get_width(win_id)
+
+	local wo = vim.wo[win_id]
+	if wo.number or wo.relativenumber then
+		local num_width = math.max(wo.numberwidth, #tostring(vim.fn.line("$", win_id))) + 1
+		win_width = win_width - num_width
+	end
+
+	local line_width = vim.api.nvim_strwidth(selected_line.text)
+	local length = win_width - line_width
+
+	if length <= 0 then
+		return
+	end
+
+	local space = string.rep(" ", length)
+	vim.api.nvim_buf_set_extmark(selected_line.buf_id, global.namespace, selected_line.row_id, 0, {
+		virt_text = { { space, "NonText" } },
+		virt_text_pos = "inline",
+		hl_mode = "combine",
+	})
+end
+
 local function make_center()
 	local win_id = selected_line.win_id
 	local win_width = vim.api.nvim_win_get_width(win_id)
@@ -55,6 +85,19 @@ function M.try_center_title()
 	end
 	if is_title() then
 		make_center()
+		return false
+	end
+	return true
+end
+
+-- Center if context
+---@return NextStep next_step Return true if is NOT section or in insert mode
+function M.try_set_context()
+	if utils.is_insert_mode() then
+		return true
+	end
+	if is_context() then
+		make_right()
 		return false
 	end
 	return true

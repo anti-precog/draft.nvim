@@ -72,6 +72,7 @@ function M.init()
 	-- PERF: for best performance: the fastest and next the most common steps shoud be first
 	-- reason: some of steps stops rest in the queue
 	if typo_config.center_title then
+		add_step(require("draft.typography.sub.headliner").try_set_context)
 		add_step(require("draft.typography.sub.headliner").try_center_title)
 		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_title)
 	end
@@ -80,7 +81,7 @@ function M.init()
 		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_asterisk)
 	end
 	if global.has_parser and typo_config.group_frames then
-		add_step(require("draft.typography.ts.frames").try_set_frame_line)
+		add_step(require("draft.typography.sub.frames").try_set_frame_line)
 	end
 	if typo_config.indent_size > 0 then
 		add_step(require("draft.typography.sub.indenter").try_make_indent_by_regex)
