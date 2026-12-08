@@ -22,15 +22,12 @@ end
 local function make_right()
 	local win_id = selected_line.win_id
 	local win_width = vim.api.nvim_win_get_width(win_id)
+	local info = vim.fn.getwininfo(win_id)[1]
+	local textoff = info and info.textoff or 0
 
-	local wo = vim.wo[win_id]
-	if wo.number or wo.relativenumber then
-		local num_width = math.max(wo.numberwidth, #tostring(vim.fn.line("$", win_id))) + 1
-		win_width = win_width - num_width
-	end
-
+	local avail_width = win_width - textoff
 	local line_width = vim.api.nvim_strwidth(selected_line.text)
-	local length = win_width - line_width
+	local length = avail_width - line_width
 
 	if length <= 0 then
 		return
