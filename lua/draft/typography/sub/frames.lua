@@ -56,7 +56,7 @@ local M = {}
 -- PERF: This is slower function than regex so use it as one of the last step in decorator to avoid uncecceary slower tree-sitter comunication
 function M.try_set_frame_line()
 	if utils.is_insert_mode() then
-		return false
+		return true
 	elseif is_section() then
 		draw_line(DASHED)
 		return false
