@@ -64,6 +64,9 @@ function M.init()
 	elseif is_wrap_navigator() then
 		active(require("draft.core.navigator").wrap_lines_keymaps)
 	end
+	if config.has_parser then
+		active(require("draft.core.interpreter").comments)
+	end
 
 	active(vim_setup)
 
@@ -101,7 +104,6 @@ function M.init()
 			desc = "load draft.core status",
 		})
 	end
-
 	return M
 end
 return M

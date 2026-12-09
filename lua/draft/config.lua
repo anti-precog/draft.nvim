@@ -16,6 +16,11 @@ local defaults = {
 		auto_turn_page = true,
 		skip_meta_lines = false,
 		info_bar = true, -- WARN: Experimental feature
+
+		export = {
+			separate_headers = true,
+			separate_paragraphs = false,
+		},
 	},
 
 	-- Configuration for typography module
