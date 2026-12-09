@@ -1,36 +1,43 @@
-; basic
+; story
 (text) @none
-(speech) @string
-(quote) @string
-(asterisk) @label
+(speech) @markup.italic
+(quote) @markup.italic
+(asterisk) @markup.strong
 (paragraph) @spell
+
+; title
+(name) @nospell
+((prefix) @number
+ (#set! conceal ""))
 
 ; section
 (section) @operator
 (section
- (info) @label)
+ (info) @markup.heading)
 (section) @nospell
 
 ; context
-(context) @operator
-(context
- (info) @label
- (#set! conceal ""))
+(context) @comment
 (context) @nospell
+
+; note
+(note) @comment
+(note
+ (info) @comment.warning)
+(note) @nospell
+
+; hide_note
+(hide_note) @constant
+(hide_note
+ (info) @comment
+ (#set! conceal ""))
+(note) @nospell
 
 ; label
 (label) @comment
 (label) @nospell
 
-; header
-(name) @nospell
-((prefix) @number
- (#set! conceal ""))
-
 ; other
 (ERROR) @error
 (MISSING) @missing
-
-
-
 
