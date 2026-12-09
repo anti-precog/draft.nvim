@@ -36,8 +36,9 @@ local defaults = {
 		dictionaries = { -- WARN: work in progress
 			--name = "path.txt",
 		},
-		rule231 = { -- WARN: Experimental feature
-			one = "@comment.warrning",
+		rule231 = {
+			last = "@markup.underline",
+			one = "@markup.strong",
 			two = "@none",
 			three = "@comment",
 		},
