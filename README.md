@@ -28,6 +28,29 @@ The plugin is designed to help writers by visual text formatting (indents, highl
 - fast/not distracting jumping through mulitple project files
 - section and groups for createing a story context
 
+```
+  ┌────────────────main───────────────┐ ┌────────────────main───────────────┐  
+  │                                   │ │                                   │  
+  │ Story content:                    │ │   _Chapter I                      │  
+  │ - narations                       │ │                                   │  
+  │ - dialogues                       │ │       Neque porro quisquam est    │  
+  │ - quotes                          │ │   qui dolorem ipsum quia dolor    │  
+  │ - titles/asterisks                │ │   sit amet, consectetur, adipi    │  
+  │                                   │ │   sci velit…                      │  
+  │ Meta:                             │ │                ***                │  
+  │ - free notes/comments             │ │       Lorem ipsum dolor sit am    │  
+  │ - paragraph notes                 │ │   et, consectetur adipiscing e    │  
+  │ - section headers                 │ │   lit. Proin diam odio, ultric    │  
+  │ - story contexts                  │ │   ies sit amet sodales eu, mo…    │  
+  │                                   │ │                                   │  
+  ├───────────────footer──────────────┤ │   ~ markdown -----------------    │  
+  │ - notes                           │ │                                   │  
+  │ - todo-list                       │ │   # TODO:                         │  
+  │ - outline                         │ │    - task 1                       │  
+  │ - goals                           │ │    - task 2                       │  
+  │ - etc.                            │ │                                   │  
+  └───────────────────────────────────┘ └───────────────────────────────────┘  
+```
 
 ## Requirements
 
