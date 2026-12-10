@@ -6,10 +6,8 @@ local draft = {}
 function draft.setup(opts)
 	local setup = require("draft.config").init(opts).setup
 
-	if setup.core then
-		-- load core module according to user configuration
-		require("draft.core").init()
-	end
+	require("draft.core").init()
+
 	if setup.typography then
 		-- load typography module according to user configuration
 		require("draft.typography").init()

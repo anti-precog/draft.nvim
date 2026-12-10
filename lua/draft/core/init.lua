@@ -35,7 +35,7 @@ local function is_move_flow_file()
 end
 
 ---@return boolean config_status check if all navigator features are active
-local function is_full_move_flow()
+local function is_complex_move_flow()
 	return is_move_flow_file() and is_move_flow_line()
 end
 
@@ -46,25 +46,38 @@ local M = {}
 -- Init module
 ---@return CoreModule
 function M.init()
+	local group = vim.api.nvim_create_augroup("draft-core", { clear = true })
+
 	if input_flow_config.dash then
-		active(require("lua.draft.core.input_flow").dash_keymap)
+		active(require("draft.core.input_flow").dash_keymap)
 	end
 	if input_flow_config.ellipsis then
-		active(require("lua.draft.core.input_flow").ellipsis_keymap)
+		active(require("draft.core.input_flow").ellipsis_keymap)
 	end
 	if input_flow_config.quote then
-		active(require("lua.draft.core.input_flow").quotes_keymap)
+		active(require("draft.core.input_flow").quotes_keymap)
 	end
-	if is_full_move_flow() then
-		local move_flow = require("lua.draft.core.move_flow")
+	if is_complex_move_flow() then
+		local move_flow = require("draft.core.move_flow")
 		active(move_flow.commands)
 		active(move_flow.try_turn_page_wrap_lines_keymaps)
 	elseif is_move_flow_file() then
-		local move_flow = require("lua.draft.core.move_flow")
+		local move_flow = require("draft.core.move_flow")
 		active(move_flow.commands)
 		active(move_flow.try_turn_page_keymaps)
 	elseif is_move_flow_line() then
-		active(require("lua.draft.core.move_flow").wrap_lines_keymaps)
+		active(require("draft.core.move_flow").wrap_lines_keymaps)
+	end
+	if move_flow_config.skip_context then
+		local skipper = require("draft.core.skipper")
+		vim.api.nvim_create_autocmd({ "CursorMoved" }, {
+			group = group,
+			pattern = "*.draft",
+			callback = function()
+				skipper.try_skip_context()
+			end,
+			desc = "load draft.core skipper",
+		})
 	end
 	if config.has_parser then
 		active(require("draft.core.interpreter").comments)
@@ -75,7 +88,6 @@ function M.init()
 
 	active(vim_setup)
 
-	local group = vim.api.nvim_create_augroup("draft-core", { clear = true })
 	vim.api.nvim_create_autocmd({ "FileType" }, {
 		group = group,
 		pattern = "draft",
@@ -86,17 +98,6 @@ function M.init()
 		end,
 		desc = "load draft.core improvements",
 	})
-	if core_config.skip_meta_lines then
-		local skipper = require("draft.core.skipper")
-		vim.api.nvim_create_autocmd({ "CursorMoved" }, {
-			group = group,
-			pattern = "*.draft",
-			callback = function()
-				skipper.try_skip()
-			end,
-			desc = "load draft.core skipper",
-		})
-	end
 
 	if core_config.info_bar then
 		local status = require("draft.core.status")

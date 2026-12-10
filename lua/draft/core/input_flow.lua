@@ -12,7 +12,7 @@ local function is_quote_closed_in(text)
 end
 
 -- A submodule for auto replacement symbols
----@class AutoRepleaceSubmodule
+---@class InputFlow
 local M = {}
 
 -- Map key for repleacement of dash symbol

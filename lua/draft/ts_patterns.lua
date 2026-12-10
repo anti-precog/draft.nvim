@@ -5,6 +5,7 @@ M.QUOTE_OPEN = "„"
 M.QUOTE_CLOSE = "”"
 M.DASH = "—"
 
+M.RE_NOTE_LINE = "^/"
 M.RE_ASTERISK = "^%*+$"
 M.RE_TITLE = "^_"
 M.RE_SECTION = "^<"

@@ -16,17 +16,30 @@ local defaults = {
 	move_flow = {
 		line = true,
 		file = true,
+		skip_context = true, -- WARN: Experimental feature
 	},
+
+	_typography = {
+		indent_size = 4,
+		center_asterisk = true,
+		center_title = true,
+	},
+
+	meta = {
+		align_context = true,
+		group_frames = true,
+		-- footer
+	},
+
+	marker = {},
 
 	---
 	-- Configuration for core module
 	---@class CoreConfig
 
 	core = {
-		move_by_visual_lines = true,
 
-		auto_turn_page = false, -- WARN: Experimental feature
-		skip_meta_lines = false, -- WARN: Experimental feature
+		--skip_meta_lines = false, -- WARN: Experimental feature
 		info_bar = false, -- WARN: Experimental feature
 
 		export = { -- WARN: Experimantal feature
