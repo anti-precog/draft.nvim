@@ -5,10 +5,13 @@
 > [!WARNING]  
 > Project is still in early stage of development.
 
+_Img: colorscheme: catppuccin-late_
 <img width="1192" height="930" alt="basic" src="assets/basic.png" />
 
+_Img: plugin: outline.nvim_
 <img width="1192" height="930" alt="outline" src="assets/outline.png" />
 
+_Img: plugin: zen-mode.nvim_
 <img width="1192" height="930" alt="comments" src="assets/comments.png" />
 
 
