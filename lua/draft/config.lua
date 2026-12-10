@@ -13,6 +13,11 @@ local defaults = {
 		--quote_format = "99-99",      /* „tekst” */
 	},
 
+	move_flow = {
+		line = true,
+		file = true,
+	},
+
 	---
 	-- Configuration for core module
 	---@class CoreConfig
@@ -55,6 +60,7 @@ local defaults = {
 ---@param opts table the plugin options, configured by user
 local function pre_validate(opts)
 	vim.validate("input_flow", opts.input_flow, "table", true)
+	vim.validate("move_flow", opts.move_flow, "table", true)
 end
 
 ---@class ConfigModule

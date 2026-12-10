@@ -1,3 +1,4 @@
+-- NOTE: Consider validator inside submodule
 local utils = require("draft.utils")
 
 ---@return boolean cursor_status is on first row

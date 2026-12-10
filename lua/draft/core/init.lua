@@ -2,6 +2,7 @@ local config = require("draft.config")
 ---@type CoreConfig|boolean
 local core_config = config.setup.core
 local input_flow_config = config.setup.input_flow
+local move_flow_config = config.setup.move_flow
 
 -- Table of active core features
 local active_features = {}
@@ -24,18 +25,18 @@ local function vim_setup()
 end
 
 ---@return boolean config_status status of core.auto_turn_page
-local function is_page_navigator()
-	return core_config.auto_turn_page
+local function is_move_flow_line()
+	return move_flow_config.line
 end
 
 ---@return boolean config_status status of core.move_by_visual_lines
-local function is_wrap_navigator()
-	return core_config.move_by_visual_lines
+local function is_move_flow_file()
+	return move_flow_config.file
 end
 
 ---@return boolean config_status check if all navigator features are active
-local function is_full_navigator()
-	return is_page_navigator() and is_wrap_navigator()
+local function is_full_move_flow()
+	return is_move_flow_file() and is_move_flow_line()
 end
 
 -- A core features module
@@ -54,16 +55,16 @@ function M.init()
 	if input_flow_config.quote then
 		active(require("lua.draft.core.input_flow").quotes_keymap)
 	end
-	if is_full_navigator() then
-		local nav = require("draft.core.navigator")
-		active(nav.commands)
-		active(nav.try_turn_page_wrap_lines_keymaps)
-	elseif is_page_navigator() then
-		local nav = require("draft.core.navigator")
-		active(nav.commands)
-		active(nav.try_turn_page_keymaps)
-	elseif is_wrap_navigator() then
-		active(require("draft.core.navigator").wrap_lines_keymaps)
+	if is_full_move_flow() then
+		local move_flow = require("lua.draft.core.move_flow")
+		active(move_flow.commands)
+		active(move_flow.try_turn_page_wrap_lines_keymaps)
+	elseif is_move_flow_file() then
+		local move_flow = require("lua.draft.core.move_flow")
+		active(move_flow.commands)
+		active(move_flow.try_turn_page_keymaps)
+	elseif is_move_flow_line() then
+		active(require("lua.draft.core.move_flow").wrap_lines_keymaps)
 	end
 	if config.has_parser then
 		active(require("draft.core.interpreter").comments)
