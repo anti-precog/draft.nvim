@@ -38,20 +38,33 @@ end
 ---@class TypographyModule Setup for decoration_provider and post CR text formating
 local M = {}
 
-M.decorator_lim = 0
+---@type table<integer, integer>
+M.decorator_lim = {}
 
-function M.is_below_footer(row_id)
-	return row_id > M.decorator_lim
+---@param buf_id integer
+---@param row_id integer
+---@return boolean
+function M.is_below_footer(buf_id, row_id)
+	local lim = M.decorator_lim[buf_id]
+	if lim == nil then
+		return false
+	end
+	return row_id > lim
 end
 
+---@param buf_id integer
 function M.attach_footer_tracker(buf_id)
-	M.decorator_lim = utils.find_footer(buf_id) - 1
+	M.decorator_lim[buf_id] = utils.find_footer(buf_id) - 1
 
 	vim.api.nvim_buf_attach(buf_id, false, {
 		on_lines = function(_, b, _, firstline, lastline)
-			if firstline <= M.decorator_lim or lastline <= M.decorator_lim then
-				M.decorator_lim = utils.find_footer(b) - 1
+			local lim = M.decorator_lim[b]
+			if lim and (firstline <= lim or lastline <= lim) then
+				M.decorator_lim[b] = utils.find_footer(b) - 1
 			end
+		end,
+		on_detach = function(_, b)
+			M.decorator_lim[b] = nil
 		end,
 	})
 end
@@ -72,12 +85,13 @@ function M.init()
 
 			decorator.clear_decoration_for_range(buf_id, top_row_id, bottom_row_id)
 
-			if M.is_below_footer(top_row_id) then
+			if M.is_below_footer(buf_id, top_row_id) then
 				return false -- do not make any decorations below footer
 			end
 
-			if M.is_below_footer(bottom_row_id) then
-				bottom_row_id = M.decorator_lim
+			local lim = M.decorator_lim[buf_id]
+			if lim and bottom_row_id > lim then
+				bottom_row_id = lim
 			end
 
 			local visable_lines = utils.gather_lines(buf_id, top_row_id, bottom_row_id)
@@ -93,7 +107,7 @@ function M.init()
 		-- INSERT mode: (vim)
 		on_line = function(_, win_id, buf_id, row_id)
 			if is_cursor_on_line(row_id) then
-				if M.is_below_footer(row_id) then
+				if M.is_below_footer(buf_id, row_id) then
 					return false -- do not make any decoration below footer
 				end
 				local content = utils.get_line_content(buf_id, row_id)
