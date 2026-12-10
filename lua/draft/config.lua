@@ -6,12 +6,18 @@
 ---@field typography table|boolean
 local defaults = {
 
+	input_flow = {
+		dash = "--",
+		ellipsis = "...",
+		quote = '"',
+		--quote_format = "99-99",      /* „tekst” */
+	},
+
+	---
 	-- Configuration for core module
 	---@class CoreConfig
+
 	core = {
-		repleace_dash = "--",
-		repleace_ellipsis = "...",
-		smart_quotes = true,
 		move_by_visual_lines = true,
 
 		auto_turn_page = false, -- WARN: Experimental feature
@@ -48,10 +54,7 @@ local defaults = {
 --- Validate options before concatenate with defaults
 ---@param opts table the plugin options, configured by user
 local function pre_validate(opts)
-	vim.validate({
-		core = { opts.core, { "table", "boolean" }, true },
-		typography = { opts.typography, { "table", "boolean" }, true },
-	})
+	vim.validate("input_flow", opts.input_flow, "table", true)
 end
 
 ---@class ConfigModule
@@ -66,6 +69,7 @@ M.has_parser = vim.treesitter.language.add("draft") and true or false
 
 -- Validate options after concatenate with defaults
 local function post_validate()
+	--[[
 	if type(M.setup.core) == "table" then
 		vim.validate({
 			move_by_visual_lines = { M.setup.core.move_by_visual_lines, "boolean", false },
@@ -76,7 +80,7 @@ local function post_validate()
 			info_bar = { M.setup.core.info_bar, "boolean", false },
 			skip_meta_lines = { M.setup.core.skip_meta_lines, "boolean", false },
 		})
-	end
+	end]]
 
 	if type(M.setup.typography) == "table" then
 		vim.validate({

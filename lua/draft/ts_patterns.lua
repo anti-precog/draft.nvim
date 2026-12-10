@@ -1,11 +1,15 @@
 ---@class TSPatterns
 local M = {}
 
-M.ASTERISK = "^%*+$"
-M.TITLE = "^_"
-M.SECTION = "^<"
-M.CONTEXT = "^>"
-M.FOOTER = "^~"
-M.PARAGRAPH = "^[^/<>_*]"
+M.QUOTE_OPEN = "„"
+M.QUOTE_CLOSE = "”"
+M.DASH = "—"
+
+M.RE_ASTERISK = "^%*+$"
+M.RE_TITLE = "^_"
+M.RE_SECTION = "^<"
+M.RE_CONTEXT = "^>"
+M.RE_FOOTER = "^~"
+M.RE_PARAGRAPH = "^[^/<>_*]"
 
 return M

@@ -39,12 +39,12 @@ end
 
 ---@return boolean is_section check if current line represent section
 local function is_section()
-	return selected_line.text:match(ts.SECTION)
+	return selected_line.text:match(ts.RE_SECTION)
 end
 
 ---@return boolean is_footer check if current line represent footer
 local function is_footer()
-	return selected_line.text:match(ts.FOOTER)
+	return selected_line.text:match(ts.RE_FOOTER)
 end
 
 -- a submodule to decorate groups by frames

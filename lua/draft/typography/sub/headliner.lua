@@ -6,17 +6,17 @@ local selected_line = require("draft.typography.line")
 
 ---@return boolean is_asterisk check if current line represent asterisk
 local function is_asterisk()
-	return selected_line.text:match(ts.ASTERISK)
+	return selected_line.text:match(ts.RE_ASTERISK)
 end
 
 ---@return boolean is_title check if current line represent section
 local function is_title()
-	return selected_line.text:match(ts.TITLE)
+	return selected_line.text:match(ts.RE_TITLE)
 end
 
 ---@return boolean is_context check if current line represent section
 local function is_context()
-	return selected_line.text:match(ts.CONTEXT)
+	return selected_line.text:match(ts.RE_CONTEXT)
 end
 
 local function make_right()

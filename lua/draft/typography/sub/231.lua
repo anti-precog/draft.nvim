@@ -5,7 +5,7 @@ local config = global.setup.typography.rule231
 
 -- Sprawdza, czy bieżąca linia to zwykły akapit (nie zaczyna się od spacji, tabulatora, '-' ani '_')
 local function is_paragraph()
-	return selected_line.text:match(ts.PARAGRAPH)
+	return selected_line.text:match(ts.RE_PARAGRAPH)
 end
 
 -- Sprawdza, czy token to pauza dialogowa (em-dash)

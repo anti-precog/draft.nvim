@@ -1,6 +1,7 @@
 local config = require("draft.config")
 ---@type CoreConfig|boolean
 local core_config = config.setup.core
+local input_flow_config = config.setup.input_flow
 
 -- Table of active core features
 local active_features = {}
@@ -44,14 +45,14 @@ local M = {}
 -- Init module
 ---@return CoreModule
 function M.init()
-	if core_config.repleace_dash then
-		active(require("draft.core.auto_repleace").dash_keymap)
+	if input_flow_config.dash then
+		active(require("lua.draft.core.input_flow").dash_keymap)
 	end
-	if core_config.repleace_ellipsis then
-		active(require("draft.core.auto_repleace").ellipsis_keymap)
+	if input_flow_config.ellipsis then
+		active(require("lua.draft.core.input_flow").ellipsis_keymap)
 	end
-	if core_config.smart_quotes then
-		active(require("draft.core.auto_repleace").quotes_keymap)
+	if input_flow_config.quote then
+		active(require("lua.draft.core.input_flow").quotes_keymap)
 	end
 	if is_full_navigator() then
 		local nav = require("draft.core.navigator")
