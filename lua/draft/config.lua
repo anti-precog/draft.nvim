@@ -9,15 +9,16 @@ local defaults = {
 	-- Configuration for core module
 	---@class CoreConfig
 	core = {
-		repleace_dash = ">",
+		repleace_dash = "--",
 		repleace_ellipsis = "...",
 		smart_quotes = true,
 		move_by_visual_lines = true,
-		auto_turn_page = true,
-		skip_meta_lines = false,
-		info_bar = true, -- WARN: Experimental feature
 
-		export = {
+		auto_turn_page = false, -- WARN: Experimental feature
+		skip_meta_lines = false, -- WARN: Experimental feature
+		info_bar = false, -- WARN: Experimental feature
+
+		export = { -- WARN: Experimantal feature
 			separate_headers = true,
 			separate_paragraphs = false,
 		},
@@ -31,6 +32,10 @@ local defaults = {
 		center_title = true,
 		align_context = true,
 		group_frames = true,
+
+		dictionaries = { -- WARN: work in progress
+			--name = "path.txt",
+		},
 	},
 }
 
