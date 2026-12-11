@@ -6,11 +6,24 @@
 ---@field typography table|boolean
 local defaults = {
 
+	-- Dialogue dash style:
+	-- "em"		-> — long dash
+	-- "en"		-> – short dash
+	dash_format = "em",
+
+	-- Quotation mark style:
+	-- "9999"          -> „...”
+	-- "9966"          -> „...“
+	-- "6699"          -> “...”
+	-- "9999_top"      -> ”...”
+	-- "guillemet_in"  -> «...»
+	-- "guillemet_out" -> »...«
+	quote_format = "9966",
+
 	input_flow = {
 		dash = "--",
 		ellipsis = "...",
 		quote = '"',
-		--quote_format = "99-99",      /* „tekst” */
 	},
 
 	move_flow = {
