@@ -1,6 +1,6 @@
 local global = require("draft.config")
 local ts = require("draft.ts_patterns")
-local selected_line = require("draft.typography.line")
+local selected_line = require("draft.decorator.line")
 local config = global.setup.typography.rule231
 
 -- Sprawdza, czy bieżąca linia to zwykły akapit (nie zaczyna się od spacji, tabulatora, '-' ani '_')

@@ -1,7 +1,7 @@
 local global = require("draft.config")
 local utils = require("draft.utils")
 local typo_config = global.setup.typography
-local selected_line = require("draft.typography.line")
+local selected_line = require("draft.decorator.line")
 
 ---@type string Represents indent
 local space = string.rep(" ", typo_config.indent_size)

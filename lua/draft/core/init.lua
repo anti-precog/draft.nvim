@@ -82,7 +82,7 @@ function M.init()
 	end
 
 	if exporter_config then
-		on(ft_reg, require("lua.draft.core.exporter").comments)
+		on(ft_reg, require("draft.core.exporter").comments)
 	end
 
 	-- 231:

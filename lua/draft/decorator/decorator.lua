@@ -3,7 +3,7 @@
 local global = require("draft.config")
 ---@type TypographyConfig|boolean
 local typo_config = require("draft.config").setup.typography
-local selected_line = require("draft.typography.line")
+local selected_line = require("draft.decorator.line")
 
 ---@type table<number, fun()> All implemented decoration steps
 local decoration_steps = {}
@@ -72,28 +72,28 @@ function M.init()
 	-- PERF: for best performance: the fastest and next the most common steps shoud be first
 	-- reason: some of steps stops rest in the queue
 	if typo_config.align_context then
-		add_step(require("draft.typography.sub.headliner").try_set_context)
-		add_post_CR_step(require("draft.typography.sub.headliner").try_reset_context)
+		add_step(require("draft.decorator.steps.headliner").try_set_context)
+		add_post_CR_step(require("draft.decorator.steps.headliner").try_reset_context)
 	end
 	if typo_config.center_title then
-		add_step(require("draft.typography.sub.headliner").try_center_title)
-		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_title)
+		add_step(require("draft.decorator.steps.headliner").try_center_title)
+		add_post_CR_step(require("draft.decorator.steps.headliner").try_recenter_title)
 	end
 	if typo_config.center_asterisk then
-		add_step(require("draft.typography.sub.headliner").try_center_asterisk)
-		add_post_CR_step(require("draft.typography.sub.headliner").try_recenter_asterisk)
+		add_step(require("draft.decorator.steps.headliner").try_center_asterisk)
+		add_post_CR_step(require("draft.decorator.steps.headliner").try_recenter_asterisk)
 	end
 	if global.has_parser and typo_config.group_frames then
-		add_step(require("draft.typography.sub.frames").try_set_frame_line)
+		add_step(require("draft.decorator.steps.frames").try_set_frame_line)
 	end
 	if typo_config.indent_size > 0 then
-		add_step(require("draft.typography.sub.indenter").try_make_indent_by_regex)
+		add_step(require("draft.decorator.steps.indenter").try_make_indent_by_regex)
 	end
 
-	add_step(require("draft.typography.sub.marker").try_highlight)
+	add_step(require("draft.decorator.steps.marker").try_highlight)
 
 	if typo_config.rule231 then
-		add_step(require("draft.typography.sub.231").try_highlight)
+		add_step(require("draft.decorator.steps.231").try_highlight)
 	end
 	return M
 end

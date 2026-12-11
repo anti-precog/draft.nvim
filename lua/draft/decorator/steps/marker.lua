@@ -2,7 +2,7 @@ local global = require("draft.config")
 local utils = require("draft.utils")
 local global_dicts = global.setup.typography.dictionaries
 
-local selected_line = require("draft.typography.line")
+local selected_line = require("draft.decorator.line")
 
 local hl_group = "@constant"
 

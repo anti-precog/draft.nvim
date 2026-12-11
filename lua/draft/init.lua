@@ -10,7 +10,7 @@ function draft.setup(opts)
 	require("draft.core").init()
 	if setup.typography then
 		-- load typography module according to user configuration
-		require("draft.typography").init()
+		require("draft.decorator.init").init()
 	end
 end
 

@@ -71,7 +71,7 @@ end
 
 -- Init module
 function M.init()
-	decorator = require("draft.typography.decorator").init()
+	decorator = require("draft.decorator.decorator").init()
 
 	vim.api.nvim_set_decoration_provider(config.namespace, {
 
@@ -166,7 +166,7 @@ function M.init()
 	end
 
 	if typo_config.rule231 then
-		require("draft.typography.sub.231").commands()
+		require("draft.decorator.steps.231").commands()
 	end
 end
 

@@ -2,7 +2,7 @@ local global = require("draft.config")
 
 local utils = require("draft.utils")
 local ts = require("draft.ts_patterns")
-local selected_line = require("draft.typography.line")
+local selected_line = require("draft.decorator.line")
 
 ---@return boolean is_asterisk check if current line represent asterisk
 local function is_asterisk()
