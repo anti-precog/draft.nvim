@@ -33,10 +33,6 @@
  (#set! conceal ""))
 (note) @nospell
 
-; label
-(label) @comment
-(label) @nospell
-
 ; other
 (ERROR) @error
 (MISSING) @missing

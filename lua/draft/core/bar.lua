@@ -1,7 +1,9 @@
 local utils = require("draft.utils")
+local ts = require("draft.ts_patterns")
 
 -- TODO: Consider if buf_id could be zero
 ---@return string content from head_context (line started by '>')
+--[[
 _G.find_head_context = function()
 	local buf_id = vim.api.nvim_get_current_buf()
 	local row_id = utils.get_cursor_row_id()
@@ -9,7 +11,24 @@ _G.find_head_context = function()
 	for r = row_id, 0, -1 do
 		local line = utils.get_line_content(buf_id, r)
 		if line then
-			if line:match("^-- ") then
+			if line:match(ts.RE_CONTEXT) then
+				return " " .. line .. " "
+			end
+		end
+	end
+
+	return ""
+end]]
+
+_G.find_head_context = function()
+	local buf_id = vim.api.nvim_get_current_buf()
+	local row_id = utils.get_cursor_row_id()
+	local last_row = vim.api.nvim_buf_line_count(buf_id) - 1
+
+	for r = row_id, last_row, 1 do
+		local line = utils.get_line_content(buf_id, r)
+		if line then
+			if line:match(ts.RE_CONTEXT) then
 				return " " .. line .. " "
 			end
 		end
