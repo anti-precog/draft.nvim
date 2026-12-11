@@ -1,9 +1,4 @@
----@alias TSNode userdata -- to prevent diagnostics warning
-
--- Default options for all modules
----@class Config
----@field core table|boolean
----@field typography table|boolean
+-- default options for all submodules
 local defaults = {
 
 	-- Dialogue dash style:
@@ -55,7 +50,6 @@ local defaults = {
 	},
 
 	-- Configuration for typography module
-	---@class TypographyConfig
 	typography = {
 		indent_size = 4,
 		center_asterisk = true,
@@ -75,26 +69,9 @@ local defaults = {
 	},
 }
 
---- Validate options before concatenate with defaults
----@param opts table the plugin options, configured by user
-local function pre_validate(opts)
-	vim.validate("input_flow", opts.input_flow, "table", true)
-	vim.validate("move_flow", opts.move_flow, "table", true)
-end
-
----@class ConfigModule
-local M = {}
-
--- Active modules & options
----@type Config
-M.setup = defaults
-
--- Treesitter parser status for draft
-M.has_parser = vim.treesitter.language.add("draft") and true or false
-
+--[[
 -- Validate options after concatenate with defaults
 local function post_validate()
-	--[[
 	if type(M.setup.core) == "table" then
 		vim.validate({
 			move_by_visual_lines = { M.setup.core.move_by_visual_lines, "boolean", false },
@@ -105,7 +82,7 @@ local function post_validate()
 			info_bar = { M.setup.core.info_bar, "boolean", false },
 			skip_meta_lines = { M.setup.core.skip_meta_lines, "boolean", false },
 		})
-	end]]
+	end
 
 	if type(M.setup.typography) == "table" then
 		vim.validate({
@@ -117,26 +94,47 @@ local function post_validate()
 			rule231 = { M.setup.typography.rule231, { "table", "boolean" }, true },
 		})
 	end
-end
+end]]
 
--- Concatenate user options with defaults
----@param opts table the plugin options, configured by user
+-- concatenate user config with defaults
 local function concat_with_defaults(opts)
-	M.setup = vim.tbl_deep_extend("force", defaults, opts)
+	return vim.tbl_deep_extend("force", defaults, opts)
 end
 
----@type integer Global plugin namespace
-M.namespace = vim.api.nvim_create_namespace("draft")
+local M = {}
 
--- Init custom configuration
----@param opts Config
----@return ConfigModule
-function M.init(opts)
+M.namespace = nil -- global plugin namespace
+M.has_parser = nil -- treesitter parser status for draft
+-- submodules:
+M.input_flow = nil
+M.move_flow = nil
+M.meta = nil
+M.exporter = nil
+M.typography = nil
+
+function M.unpack_cfg_modules(cfg)
+	vim.validate("input_flow", cfg.input_flow, "table", true)
+	M.input_flow = cfg.input_flow
+	vim.validate("move_flow", cfg.move_flow, "table", true)
+	M.move_flow = cfg.move_flow
+	vim.validate("meta", cfg.meta, "table", true)
+	M.meta = cfg.meta
+	vim.validate("exporter", cfg.exporter, "table", true)
+	M.exporter = cfg.exporter
+	vim.validate("typography", cfg.typography, "table", true)
+	M.typography = cfg.typography
+end
+
+-- init configuration
+function M.setup(opts)
 	opts = opts or {}
 
-	pre_validate(opts)
-	concat_with_defaults(opts)
-	post_validate()
+	local cfg = concat_with_defaults(opts)
+	require("draft.config.patterns").setup(cfg.dash_format, cfg.quote_format)
+	M.unpack_cfg_modules(cfg)
+
+	M.namespace = vim.api.nvim_create_namespace("draft")
+	M.has_parser = vim.treesitter.language.add("draft") and true or false
 
 	return M
 end

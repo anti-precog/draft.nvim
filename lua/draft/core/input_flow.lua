@@ -1,6 +1,6 @@
 -- NOTE: Consider validator inside submodule
-local config = require("draft.config").setup.input_flow
-local ts = require("draft.ts_patterns")
+local ts = require("draft.config.patterns")
+local config = require("draft.config").input_flow
 
 ---@param text string text line with probable quote marks
 ---@return boolean quote_status is already closed

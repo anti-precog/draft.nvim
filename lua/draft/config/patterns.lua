@@ -1,5 +1,3 @@
----@class TSPatterns
-
 local QUOTE_9999_OPEN = "„"
 local QUOTE_9999_CLOSE = "”"
 
@@ -37,17 +35,13 @@ M.DASH = nil
 M.QUOTE_OPEN = nil
 M.QUOTE_CLOSE = nil
 
-function M.init()
-	local setup = require("draft.config").setup
-	local dash_format = setup.dash_format
-
+function M.setup(dash_format, quote_format)
 	if dash_format == "em" then
 		M.DASH = EM_DASH
 	elseif dash_format == "en" then
 		M.DASH = EN_DASH
 	end
 
-	local quote_format = setup.quote_format
 	if quote_format == "9999" then
 		M.QUOTE_OPEN = QUOTE_9999_OPEN
 		M.QUOTE_CLOSE = QUOTE_9999_CLOSE

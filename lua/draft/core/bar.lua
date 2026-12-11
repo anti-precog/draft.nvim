@@ -1,5 +1,5 @@
 local utils = require("draft.utils")
-local ts = require("draft.ts_patterns")
+local ts = require("draft.config.patterns")
 
 -- TODO: Consider if buf_id could be zero
 ---@return string content from head_context (line started by '>')

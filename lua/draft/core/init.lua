@@ -1,10 +1,9 @@
 local config = require("draft.config")
 ---@type CoreConfig|boolean
-local core_config = config.setup.core
-local input_flow_config = config.setup.input_flow
-local move_flow_config = config.setup.move_flow
-local meta_config = config.setup.meta
-local exporter_config = config.setup.exporter
+local input_flow_config = config.input_flow
+local move_flow_config = config.move_flow
+local meta_config = config.meta
+local exporter_config = config.exporter
 
 -- Table of active core features triggered by file type
 local ft_reg = {}

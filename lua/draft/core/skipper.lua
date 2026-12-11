@@ -1,5 +1,5 @@
 local utils = require("draft.utils")
-local ts = require("draft.ts_patterns")
+local ts = require("draft.config.patterns")
 
 -- Check if text content is section or group header & footer
 ---@param text string content of line to check

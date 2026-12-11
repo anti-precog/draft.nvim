@@ -1,17 +1,13 @@
--- Main module
----@class Draft
+-- main module to load submodules
 local draft = {}
 
 ---@param opts table the plugin options, configured by user
+--
 function draft.setup(opts)
-	local setup = require("draft.config").init(opts).setup
+	require("draft.config").setup(opts)
 
-	require("draft.ts_patterns").init()
 	require("draft.core").init()
-	if setup.typography then
-		-- load typography module according to user configuration
-		require("draft.decorator.init").init()
-	end
+	require("draft.decorator").init()
 end
 
 return draft

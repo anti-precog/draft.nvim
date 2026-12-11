@@ -1,7 +1,7 @@
 local utils = require("draft.utils")
 local config = require("draft.config")
 ---@type TypographyConfig|boolean
-local typo_config = config.setup.typography
+local typo_config = config.typography
 
 ---@type Decorator
 local decorator

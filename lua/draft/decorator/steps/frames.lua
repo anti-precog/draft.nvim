@@ -1,6 +1,6 @@
 local global = require("draft.config")
 local utils = require("draft.utils")
-local ts = require("draft.ts_patterns")
+local ts = require("draft.config.patterns")
 local selected_line = require("draft.decorator.line")
 
 local SOLID = "─"

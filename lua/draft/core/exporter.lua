@@ -1,5 +1,5 @@
-local ts = require("draft.ts_patterns")
-local exp_config = require("draft.config").setup.exporter
+local ts = require("draft.config.patterns")
+local config = require("draft.config").exporter
 
 local function collect_lines(lines, raw)
 	local out = {}
@@ -9,7 +9,7 @@ local function collect_lines(lines, raw)
 			break
 		elseif line:match(ts.RE_PARAGRAPH) then
 			local paragraph = vim.trim(line:gsub("/.*$", ""))
-			if exp_config.separate_paragrphs then
+			if config.separate_paragrphs then
 				table.insert(out, paragraph)
 				table.insert(out, "")
 			else
@@ -20,7 +20,7 @@ local function collect_lines(lines, raw)
 			if raw then
 				title = line:sub(2)
 			end
-			if exp_config.separate_headers then
+			if config.separate_headers then
 				table.insert(out, title)
 				table.insert(out, "")
 			else
@@ -28,7 +28,7 @@ local function collect_lines(lines, raw)
 			end
 		elseif line:match(ts.RE_ASTERISK) then
 			local asterisk = vim.trim(line)
-			if exp_config.separate_headers then
+			if config.separate_headers then
 				table.insert(out, asterisk)
 				table.insert(out, "")
 			else

@@ -1,7 +1,7 @@
 local global = require("draft.config")
-local ts = require("draft.ts_patterns")
+local ts = require("draft.config.patterns")
 local selected_line = require("draft.decorator.line")
-local config = global.setup.typography.rule231
+local config = global.typography.rule231
 
 -- Sprawdza, czy bieżąca linia to zwykły akapit (nie zaczyna się od spacji, tabulatora, '-' ani '_')
 local function is_paragraph()
