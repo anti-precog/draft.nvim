@@ -5,9 +5,8 @@ local draft = {}
 --
 function draft.setup(opts)
 	require("draft.config").setup(opts)
-
-	require("draft.core").init()
-	require("draft.decorator").init()
+	require("draft.core")
+	require("draft.decorator")
 end
 
 return draft
