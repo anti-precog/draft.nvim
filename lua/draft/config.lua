@@ -29,6 +29,7 @@ local defaults = {
 		align_context = true,
 		group_frames = true,
 		-- footer
+		info_bar = true, -- WARN: Experimental feature
 	},
 
 	marker = {},
