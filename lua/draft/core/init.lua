@@ -4,6 +4,7 @@ local core_config = config.setup.core
 local input_flow_config = config.setup.input_flow
 local move_flow_config = config.setup.move_flow
 local meta_config = config.setup.meta
+local exporter_config = config.setup.exporter
 
 -- Table of active core features triggered by file type
 local ft_reg = {}
@@ -80,8 +81,8 @@ function M.init()
 		on(ft_reg, require("draft.core.bar").redraw)
 	end
 
-	if config.has_parser then
-		on(ft_reg, require("draft.core.interpreter").comments)
+	if exporter_config then
+		on(ft_reg, require("lua.draft.core.exporter").comments)
 	end
 
 	-- 231:

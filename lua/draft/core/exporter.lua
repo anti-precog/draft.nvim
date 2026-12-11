@@ -1,5 +1,5 @@
 local ts = require("draft.ts_patterns")
-local exp_config = require("draft.config").setup.core.export
+local exp_config = require("draft.config").setup.exporter
 
 local function collect_lines(lines, raw)
 	local out = {}
@@ -50,6 +50,8 @@ end
 
 local M = {}
 
+-- DraftMergeTOC
+-- DraftExportRaw
 function M.comments()
 	vim.api.nvim_create_user_command("ExportDraft", function(opts)
 		export(opts.args ~= "" and opts.args or "output.draft", false)

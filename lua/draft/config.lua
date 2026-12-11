@@ -20,12 +20,14 @@ local defaults = {
 	-- "guillemet_out" -> »...«
 	quote_format = "9966",
 
+	-- Replace input by story marks
 	input_flow = {
 		dash = "--",
 		ellipsis = "...",
 		quote = '"',
 	},
 
+	-- Cursor movement improvements
 	move_flow = {
 		line = true,
 		file = true,
@@ -47,19 +49,9 @@ local defaults = {
 
 	marker = {},
 
-	---
-	-- Configuration for core module
-	---@class CoreConfig
-
-	core = {
-
-		--skip_meta_lines = false, -- WARN: Experimental feature
-		info_bar = false, -- WARN: Experimental feature
-
-		export = { -- WARN: Experimantal feature
-			separate_headers = true,
-			separate_paragraphs = false,
-		},
+	exporter = { -- WARN: Experimantal feature
+		separate_headers = true,
+		separate_paragraphs = false,
 	},
 
 	-- Configuration for typography module
