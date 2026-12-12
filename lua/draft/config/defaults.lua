@@ -4,7 +4,7 @@ return {
 	-- Dialogue dash style:
 	-- "em"		-> — long dash
 	-- "en"		-> – short dash
-	dash_format = "em",
+	dash_style = "em",
 
 	-- Quotation mark style:
 	-- "9999"          -> „...”
@@ -13,20 +13,31 @@ return {
 	-- "9999_top"      -> ”...”
 	-- "guillemet_in"  -> «...»
 	-- "guillemet_out" -> »...«
-	quote_format = "9966",
+	quote_style = "9966",
 
 	-- Replace input by story marks
-	input_flow = {
-		dash = "--",
-		ellipsis = "...",
-		quote = '"',
-	},
+	dash_trigger = "--",
+	ellipsis_trigger = "...",
+	quote_trigger = '"',
 
 	-- Cursor movement improvements
-	move_flow = {
-		line = true,
-		file = true,
-		skip_context = true, -- WARN: Experimental feature
+	nav_visual_line = true,
+	nav_across_files = true,
+	nav_skip_context = false, -- WARN: Experimental feature
+
+	-- Show bar wiht story context
+	context_bar = false, -- WARN: Experimental feature
+
+	-- Export file without meta or as a raw file
+	exporter = { -- WARN: Experimantal feature
+		separate_headers = true,
+		separate_paragraphs = false,
+	},
+
+	meta = {
+		align_context = true,
+		group_frames = true,
+		-- footer
 	},
 
 	_typography = {
@@ -35,19 +46,7 @@ return {
 		center_title = true,
 	},
 
-	meta = {
-		align_context = true,
-		group_frames = true,
-		-- footer
-		info_bar = true, -- WARN: Experimental feature
-	},
-
 	marker = {},
-
-	exporter = { -- WARN: Experimantal feature
-		separate_headers = true,
-		separate_paragraphs = false,
-	},
 
 	-- Configuration for typography module
 	typography = {

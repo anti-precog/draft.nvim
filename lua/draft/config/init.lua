@@ -9,7 +9,7 @@ function M.setup(opts)
 	local config = concat_with_defaults(opts or {})
 	--TODO: add new validators
 
-	require("draft.config.symbol").setup(config)
+	require("draft.config.prose_symbols").setup(config)
 	require("draft.config.core").setup(config)
 	require("draft.config.decorator").setup(config)
 

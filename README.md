@@ -20,8 +20,10 @@ _Img: plugin: zen-mode.nvim_
 The plugin is designed to help writers by visual text formatting (indents, highlightx) and use characters (dashes and quotation marks) to create the most complete story draft possible. The text should have no additional formatting, with the rule:  **one line representing a single paragraph**.
 ~~Text should be fully portabled to other filetypes.~~
 
+See the full list of features in the configuration below
+
 > [!NOTE]  
-> The upcoming plan is to create a *converter* that removes all comments and other metadata from files to produce a clean .txt version for portability purposes.
+> The upcoming plan is to create a additional tools to help with self editing of story drafts.
 
 ## Features
 
@@ -112,27 +114,61 @@ Defualt options:
 
 ```lua
 {
-	-- Configuration for core module
-	core = {
-		repleace_dash = "--",
-		repleace_ellipsis = "...",
-		smart_quotes = true,
-		move_by_visual_lines = true,
-		auto_turn_page = true,
+	-- Dialogue dash style:
+	-- "em"		-> — long dash
+	-- "en"		-> – short dash
+	dash_style = "em",
 
-    	-- tree-sitter integration:
-		skip_meta_lines = true,
-		info_bar = true,
+	-- Quotation mark style:
+	-- "9999"          -> „...”
+	-- "9966"          -> „...“
+	-- "6699"          -> “...”
+	-- "9999_top"      -> ”...”
+	-- "guillemet_in"  -> «...»
+	-- "guillemet_out" -> »...«
+	quote_style = "9966",
+
+	-- Replace input by story marks
+	dash_trigger = "--",
+	ellipsis_trigger = "...",
+	quote_trigger = '"',
+
+	-- Cursor movement improvements
+	nav_visual_line = true,
+	nav_across_files = true,
+	nav_skip_context = false, -- WARN: Experimental feature
+
+	-- Show bar wiht story context
+	context_bar = false, -- WARN: Experimental feature
+
+	-- Export file without meta or as a raw file
+	exporter = { -- WARN: Experimantal feature
+		separate_headers = true,
+		separate_paragraphs = false,
+	},
+
+	meta = {
+		align_context = true,
+		group_frames = true,
 	},
 
 	-- Configuration for typography module
 	typography = {
 		indent_size = 4,
-		center_header = true,
-		center_asterix = true,
-
-    	-- tree-sitter integration:
+		center_asterisk = true,
+		center_title = true,
+		align_context = true,
 		group_frames = true,
+
+		dictionaries = { -- WARN: work in progress
+			--name = "path.txt",
+		},
+		rule231 = {
+			last = "@markup.underline",
+			one = "@markup.strong",
+			two = "@none",
+			three = "@comment",
+		},
 	},
 
 }
@@ -141,7 +177,6 @@ Defualt options:
 ## Suggestions for other plugins
 
 - [zen-mode.nvim](https://github.com/folke/zen-mode.nvim) - to focus only on writing
-- [indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim) - for better comment expose
 - [catppucin](https://github.com/catppuccin/nvim) - syntax proposition 
 
 ### Sidebar extension
