@@ -1,11 +1,11 @@
-local global = require("draft.config")
-local ts = require("draft.config.patterns")
+local global = require("draft.config.decorator")
+local regex = require("draft.config.regex")
 local selected_line = require("draft.decorator.line")
-local config = global.typography.rule231
+local config = require("draft.config.decorator").typography.rule231
 
 -- Sprawdza, czy bieżąca linia to zwykły akapit (nie zaczyna się od spacji, tabulatora, '-' ani '_')
 local function is_paragraph()
-	return selected_line.text:match(ts.RE_PARAGRAPH)
+	return selected_line.text:match(regex.PARAGRAPH)
 end
 
 -- Sprawdza, czy token to pauza dialogowa (em-dash)

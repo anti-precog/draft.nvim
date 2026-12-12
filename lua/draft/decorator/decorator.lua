@@ -1,8 +1,8 @@
 ---@alias NextStep boolean Continue or break next step
 
-local global = require("draft.config")
----@type TypographyConfig|boolean
-local typo_config = require("draft.config").typography
+local temp = require("draft.config")
+local global = require("draft.config.decorator")
+local typo_config = require("draft.config.decorator").typography
 local selected_line = require("draft.decorator.line")
 
 ---@type table<number, fun()> All implemented decoration steps
@@ -83,7 +83,7 @@ function M.init()
 		add_step(require("draft.decorator.steps.headliner").try_center_asterisk)
 		add_post_CR_step(require("draft.decorator.steps.headliner").try_recenter_asterisk)
 	end
-	if global.has_parser and typo_config.group_frames then
+	if temp.has_parser and typo_config.group_frames then
 		add_step(require("draft.decorator.steps.frames").try_set_frame_line)
 	end
 	if typo_config.indent_size > 0 then

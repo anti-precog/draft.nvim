@@ -1,5 +1,4 @@
-local config = require("draft.config")
----@type CoreConfig|boolean
+local config = require("draft.config.core")
 local input_flow_config = config.input_flow
 local move_flow_config = config.move_flow
 local meta_config = config.meta

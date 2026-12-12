@@ -1,5 +1,5 @@
 local utils = require("draft.utils")
-local ts = require("draft.config.patterns")
+local regex = require("draft.config.regex")
 
 -- TODO: Consider if buf_id could be zero
 ---@return string content from head_context (line started by '>')
@@ -11,7 +11,7 @@ _G.find_head_context = function()
 	for r = row_id, 0, -1 do
 		local line = utils.get_line_content(buf_id, r)
 		if line then
-			if line:match(ts.RE_CONTEXT) then
+			if line:match(regex.CONTEXT) then
 				return " " .. line .. " "
 			end
 		end
@@ -28,7 +28,7 @@ _G.find_head_context = function()
 	for r = row_id, last_row, 1 do
 		local line = utils.get_line_content(buf_id, r)
 		if line then
-			if line:match(ts.RE_CONTEXT) then
+			if line:match(regex.CONTEXT) then
 				return " " .. line .. " "
 			end
 		end

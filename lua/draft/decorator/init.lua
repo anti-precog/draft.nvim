@@ -1,7 +1,7 @@
 local utils = require("draft.utils")
-local config = require("draft.config")
----@type TypographyConfig|boolean
-local typo_config = config.typography
+local temp = require("draft.config")
+local config = require("draft.config.decorator")
+local typo_config = require("draft.config.decorator").typography
 
 ---@type Decorator
 local decorator
@@ -126,7 +126,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	desc = "attach footer tracker",
 })
 
-if config.has_parser then
+if temp.has_parser then
 	vim.api.nvim_create_autocmd("FileType", {
 		group = group,
 		pattern = "draft",

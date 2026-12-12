@@ -1,13 +1,13 @@
-local ts = require("draft.config.patterns")
-local config = require("draft.config").exporter
+local regex = require("draft.config.regex")
+local config = require("draft.config.core").exporter
 
 local function collect_lines(lines, raw)
 	local out = {}
 
 	for _, line in ipairs(lines) do
-		if line:match(ts.RE_FOOTER) then
+		if line:match(regex.FOOTER) then
 			break
-		elseif line:match(ts.RE_PARAGRAPH) then
+		elseif line:match(regex.PARAGRAPH) then
 			local paragraph = vim.trim(line:gsub("/.*$", ""))
 			if config.separate_paragraphs then
 				table.insert(out, paragraph)
@@ -15,7 +15,7 @@ local function collect_lines(lines, raw)
 			else
 				table.insert(out, paragraph)
 			end
-		elseif line:match(ts.RE_TITLE) then
+		elseif line:match(regex.TITLE) then
 			local title = vim.trim(line)
 			if raw then
 				title = line:sub(2)
@@ -26,7 +26,7 @@ local function collect_lines(lines, raw)
 			else
 				table.insert(out, title)
 			end
-		elseif line:match(ts.RE_ASTERISK) then
+		elseif line:match(regex.ASTERISK) then
 			local asterisk = vim.trim(line)
 			if config.separate_headers then
 				table.insert(out, asterisk)

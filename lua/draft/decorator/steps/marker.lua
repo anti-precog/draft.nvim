@@ -1,6 +1,5 @@
-local global = require("draft.config")
-local utils = require("draft.utils")
-local global_dicts = global.typography.dictionaries
+local global = require("draft.config.decorator")
+local global_dicts = require("draft.config.decorator").typography.dictionaries
 
 local selected_line = require("draft.decorator.line")
 

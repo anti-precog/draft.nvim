@@ -1,22 +1,22 @@
-local global = require("draft.config")
+local global = require("draft.config.decorator")
 
 local utils = require("draft.utils")
-local ts = require("draft.config.patterns")
+local regex = require("draft.config.regex")
 local selected_line = require("draft.decorator.line")
 
 ---@return boolean is_asterisk check if current line represent asterisk
 local function is_asterisk()
-	return selected_line.text:match(ts.RE_ASTERISK)
+	return selected_line.text:match(regex.ASTERISK)
 end
 
 ---@return boolean is_title check if current line represent section
 local function is_title()
-	return selected_line.text:match(ts.RE_TITLE)
+	return selected_line.text:match(regex.TITLE)
 end
 
 ---@return boolean is_context check if current line represent section
 local function is_context()
-	return selected_line.text:match(ts.RE_CONTEXT)
+	return selected_line.text:match(regex.CONTEXT)
 end
 
 local function make_right()

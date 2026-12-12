@@ -1,6 +1,6 @@
-local global = require("draft.config")
+local global = require("draft.config.decorator")
 local utils = require("draft.utils")
-local typo_config = global.typography
+local typo_config = require("draft.config.decorator").typography
 local selected_line = require("draft.decorator.line")
 
 ---@type string Represents indent

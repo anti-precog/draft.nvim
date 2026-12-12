@@ -1,19 +1,19 @@
 local utils = require("draft.utils")
-local ts = require("draft.config.patterns")
+local regex = require("draft.config.regex")
 
 -- Check if text content is section or group header & footer
 ---@param text string content of line to check
 ---@return boolean is_meta is line start with # or > or <
 local function is_context(text)
-	return text:match(ts.RE_CONTEXT)
+	return text:match(regex.CONTEXT)
 end
 
 local function is_free_note(text)
-	return text:match(ts.RE_NOTE_LINE)
+	return text:match(regex.NOTE_LINE)
 end
 
 local function is_section(text)
-	return text:match(ts.RE_SECTION)
+	return text:match(regex.SECTION)
 end
 
 local prev_cursor_line_nr = -1

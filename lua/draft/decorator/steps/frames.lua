@@ -1,6 +1,6 @@
-local global = require("draft.config")
+local global = require("draft.config.decorator")
 local utils = require("draft.utils")
-local ts = require("draft.config.patterns")
+local regex = require("draft.config.regex")
 local selected_line = require("draft.decorator.line")
 
 local SOLID = "─"
@@ -39,12 +39,12 @@ end
 
 ---@return boolean is_section check if current line represent section
 local function is_section()
-	return selected_line.text:match(ts.RE_SECTION)
+	return selected_line.text:match(regex.SECTION)
 end
 
 ---@return boolean is_footer check if current line represent footer
 local function is_footer()
-	return selected_line.text:match(ts.RE_FOOTER)
+	return selected_line.text:match(regex.FOOTER)
 end
 
 -- a submodule to decorate groups by frames
