@@ -9,7 +9,7 @@ local function collect_lines(lines, raw)
 			break
 		elseif line:match(ts.RE_PARAGRAPH) then
 			local paragraph = vim.trim(line:gsub("/.*$", ""))
-			if config.separate_paragrphs then
+			if config.separate_paragraphs then
 				table.insert(out, paragraph)
 				table.insert(out, "")
 			else
