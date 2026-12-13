@@ -42,6 +42,11 @@ local function is_section()
 	return selected_line.text:match(regex.SECTION)
 end
 
+---@return boolean is_section check if current line represent section
+local function is_end_section()
+	return selected_line.text:match(regex.END_CONTEXT)
+end
+
 ---@return boolean is_footer check if current line represent footer
 local function is_footer()
 	return selected_line.text:match(regex.FOOTER)

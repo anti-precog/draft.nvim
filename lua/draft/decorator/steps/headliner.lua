@@ -16,7 +16,8 @@ end
 
 ---@return boolean is_context check if current line represent section
 local function is_context()
-	return selected_line.text:match(regex.CONTEXT)
+	local text = selected_line.text
+	return text:match(regex.CONTEXT) or text:match(regex.END_CONTEXT)
 end
 
 local function make_right()
