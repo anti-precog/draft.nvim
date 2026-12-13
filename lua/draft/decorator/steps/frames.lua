@@ -62,10 +62,11 @@ local M = {}
 function M.try_set_frame_line()
 	if utils.is_insert_mode() then
 		return true
-	elseif is_section() then
-		draw_line(DASHED)
-		return false
-	elseif is_footer() then
+	end
+	--	elseif is_section() then
+	--		draw_line(DASHED)
+	--		return false
+	if is_footer() then
 		draw_line(SOLID)
 		return false
 	end

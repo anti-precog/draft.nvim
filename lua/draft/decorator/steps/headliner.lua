@@ -19,6 +19,11 @@ local function is_context()
 	return selected_line.text:match(regex.CONTEXT)
 end
 
+local function is_section()
+	local text = selected_line.text
+	return text:match(regex.SECTION) or text:match(regex.END_SECTION)
+end
+
 local function make_right()
 	local win_id = selected_line.win_id
 	local win_width = vim.api.nvim_win_get_width(win_id)
@@ -90,7 +95,7 @@ function M.try_set_context()
 	if utils.is_insert_mode() then
 		return true
 	end
-	if is_context() then
+	if is_context() or is_section() then
 		make_right()
 		return false
 	end
