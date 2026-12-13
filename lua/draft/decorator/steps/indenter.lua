@@ -1,4 +1,5 @@
 local global = require("draft.config.decorator")
+local regex = require("draft.config.regex")
 local utils = require("draft.utils")
 local typo_config = require("draft.config.decorator").typography
 local selected_line = require("draft.decorator.line")
@@ -9,6 +10,10 @@ local space = string.rep(" ", typo_config.indent_size)
 ---@return boolean is_comment Is actual decorated line commend
 local function is_comment()
 	return selected_line.text:match("^[~<>].*")
+end
+
+local function is_paragraph()
+	return selected_line.text:match(regex.PARAGRAPH)
 end
 
 ---@return boolean is_correct_node Is actual decorated line proper to indent
@@ -51,7 +56,9 @@ function M.try_make_indent_by_regex()
 	--if is_comment() then
 	--		return true
 	--	end
-	make_indent()
+	if is_paragraph() then
+		make_indent()
+	end
 	return true
 end
 
