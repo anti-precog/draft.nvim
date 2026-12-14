@@ -1,5 +1,4 @@
 local config = require("draft.config.core")
-
 -- Table of active core features triggered by file type
 local ft_reg = {}
 -- Table of active core features triggered by coursor move

@@ -1,5 +1,6 @@
 -- NOTE: Consider validator inside submodule
 local utils = require("draft.utils")
+local cache = require("draft.core.index")
 
 local function is_on_first_line()
 	return utils.get_cursor_line_nr() == 1
@@ -44,14 +45,22 @@ local function get_page(filename)
 	return tonumber(filename:match("(%d+)"))
 end
 
--- Open new file by name and number
 local function load_page(filename, number)
 	local full_path = get_dir() .. "/" .. filename:gsub("(%d+)", tostring(number), 1)
-	vim.cmd("argadd " .. full_path)
-	vim.cmd("edit " .. full_path)
+	vim.cmd("argadd " .. vim.fn.fnameescape(full_path))
+	vim.cmd("edit " .. vim.fn.fnameescape(full_path))
 end
 
--- Wait for user input - Ask for the number of page
+local function open_file(path)
+	if not path then
+		print("No page in index")
+		return
+	end
+	local escaped = vim.fn.fnameescape(path)
+	vim.cmd("argadd " .. escaped)
+	vim.cmd("edit " .. escaped)
+end
+
 local function select_page()
 	local num = tonumber(vim.fn.input("number: "))
 	vim.cmd("redraw!")
@@ -63,35 +72,17 @@ local function select_page()
 	load_page(filename, num)
 end
 
--- Wait for user input - inform about lack of the page
 local function turn_page()
-	local filename = get_filename()
-	local page_num = get_page(filename)
-	if not page_num then
-		print("No page number")
-		return
-	end
-	load_page(filename, page_num + 1)
+	open_file(cache.next_file())
 end
 
--- Wait for user input - inform about lack of the page or page zero
 local function return_page()
-	local filename = get_filename()
-	local page_num = get_page(filename)
-	if not page_num then
-		print("No page number")
-		return
-	elseif page_num == 0 then
-		print("You are on zero page")
-		return
-	end
-	load_page(filename, page_num - 1)
+	open_file(cache.prev_file())
 end
 
 -- A submodule for files navigations
 local M = {}
 
--- Init navigation commmands
 function M.commands()
 	vim.api.nvim_buf_create_user_command(0, "SelectPage", function()
 		select_page()
@@ -118,7 +109,6 @@ function M.commands()
 	})
 end
 
--- Map keys for wrap lines navigator
 function M.wrap_lines_keymaps()
 	vim.keymap.set("n", "j", function()
 		return vim.v.count == 0 and "gj" or "j"
@@ -129,7 +119,6 @@ function M.wrap_lines_keymaps()
 	end, { expr = true, buffer = 0 })
 end
 
--- Map keys for page navigator
 function M.try_turn_page_keymaps()
 	vim.keymap.set("n", "j", function()
 		if is_on_last_line() then
@@ -146,7 +135,6 @@ function M.try_turn_page_keymaps()
 	end, { expr = true, buffer = 0 })
 end
 
--- Map keys for full navigation
 function M.try_turn_page_wrap_lines_keymaps()
 	vim.keymap.set("n", "j", function()
 		if is_on_last_wrap_line() then
