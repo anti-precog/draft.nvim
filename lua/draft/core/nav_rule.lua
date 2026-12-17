@@ -1,6 +1,6 @@
 -- NOTE: Consider validator inside submodule
 local utils = require("draft.utils")
-local cache = require("draft.core.index")
+local index = require("draft.core.index")
 
 local function is_on_first_line()
 	return utils.get_cursor_line_nr() == 1
@@ -73,11 +73,11 @@ local function select_page()
 end
 
 local function turn_page()
-	open_file(cache.next_file())
+	open_file(index.next_file())
 end
 
 local function return_page()
-	open_file(cache.prev_file())
+	open_file(index.prev_file())
 end
 
 -- A submodule for files navigations
