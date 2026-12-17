@@ -36,10 +36,12 @@ if config.is_all_nav then
 	local nav_rule = require("draft.core.nav_rule")
 	on(ft_reg, nav_rule.commands)
 	on(ft_reg, nav_rule.try_turn_page_wrap_lines_keymaps)
+	on(cm_reg, nav_rule.show_edged_files)
 elseif config.is_across_files_nav then
 	local nav_rule = require("draft.core.nav_rule")
 	on(ft_reg, nav_rule.commands)
 	on(ft_reg, nav_rule.try_turn_page_keymaps)
+	on(cm_reg, nav_rule.show_edged_files)
 elseif config.is_visual_line_nav then
 	on(ft_reg, require("draft.core.nav_rule").wrap_lines_keymaps)
 end
@@ -63,17 +65,6 @@ on(ft_reg, vim_setup)
 
 local group = vim.api.nvim_create_augroup("draft-core", { clear = true })
 
-vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
-	group = group,
-	pattern = "*.draft",
-	callback = function()
-		if config.is_all_nav or config.is_across_files_nav then
-			vim.defer_fn(function()
-				require("draft.core.nav_rule").show_edged_files()
-			end, 50)
-		end
-	end,
-})
 vim.api.nvim_create_autocmd({ "FileType" }, {
 	group = group,
 	pattern = "draft",
