@@ -80,8 +80,72 @@ local function return_page()
 	open_file(index.prev_file())
 end
 
+local ns = vim.api.nvim_create_namespace("draft_edge_virt_text")
+local attached = {}
+
+local function show_topfill(bufnr, lines_count)
+	local win = vim.fn.bufwinid(bufnr)
+	if win == -1 or lines_count <= 0 then
+		return
+	end
+
+	vim.fn.win_execute(win, string.format("lua vim.fn.winrestview({ topfill = %d })", lines_count))
+end
+
+local function render(bufnr)
+	bufnr = bufnr == 0 and vim.api.nvim_get_current_buf() or bufnr
+	if not vim.api.nvim_buf_is_valid(bufnr) then
+		return
+	end
+
+	vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
+
+	local top_text = index.prev_file()
+	local bottom_text = index.next_file()
+	local last_line = math.max(0, vim.api.nvim_buf_line_count(bufnr) - 1)
+	local top_count = 0
+
+	if top_text and top_text ~= "" then
+		top_count = 1
+		vim.api.nvim_buf_set_extmark(bufnr, ns, 0, 0, {
+			virt_lines = { { { "@" .. top_text, "Comment" } } },
+			virt_lines_above = true,
+		})
+	end
+
+	if bottom_text and bottom_text ~= "" then
+		vim.api.nvim_buf_set_extmark(bufnr, ns, last_line, 0, {
+			virt_lines = { { { "@" .. bottom_text, "Comment" } } },
+			virt_lines_above = false,
+		})
+	end
+
+	show_topfill(bufnr, top_count)
+end
+
 -- A submodule for files navigations
 local M = {}
+
+function M.show_edged_files()
+	local bufnr = vim.api.nvim_get_current_buf()
+
+	vim.schedule(function()
+		render(bufnr)
+	end)
+
+	if attached[bufnr] then
+		return
+	end
+	attached[bufnr] = true
+	vim.api.nvim_create_autocmd({ "BufWinEnter", "TextChanged", "TextChangedI", "CursorMoved" }, {
+		buffer = bufnr,
+		callback = function()
+			vim.schedule(function()
+				render(bufnr)
+			end)
+		end,
+	})
+end
 
 function M.commands()
 	vim.api.nvim_buf_create_user_command(0, "SelectPage", function()
@@ -91,19 +155,19 @@ function M.commands()
 	})
 
 	vim.api.nvim_buf_create_user_command(0, "NextPage", function()
-		local choice = vim.fn.confirm("Next page", "Open\nkback", 1)
-		if choice == 1 then
-			turn_page()
-		end
+		--local choice = vim.fn.confirm("Next page", "Open\nkback", 1)
+		--if choice == 1 then
+		turn_page()
+		--end
 	end, {
 		desc = "Go to next page",
 	})
 
 	vim.api.nvim_buf_create_user_command(0, "PrevPage", function()
-		local choice = vim.fn.confirm("Prev page", "Open\njback", 1)
-		if choice == 1 then
-			return_page()
-		end
+		--local choice = vim.fn.confirm("Prev page", "Open\njback", 1)
+		--if choice == 1 then
+		return_page()
+		--end
 	end, {
 		desc = "Go to prev page",
 	})

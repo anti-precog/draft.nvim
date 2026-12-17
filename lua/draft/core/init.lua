@@ -62,6 +62,17 @@ on(ft_reg, vim_setup)
 -- [[ Init core features ]]
 
 local group = vim.api.nvim_create_augroup("draft-core", { clear = true })
+
+vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
+	group = group,
+	pattern = "*.draft",
+	callback = function()
+		if config.is_all_nav or config.is_across_files_nav then
+			require("draft.core.nav_rule").show_edged_files()
+		end
+	end,
+})
+
 vim.api.nvim_create_autocmd({ "FileType" }, {
 	group = group,
 	pattern = "draft",
