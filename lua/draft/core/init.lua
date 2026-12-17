@@ -68,11 +68,12 @@ vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
 	pattern = "*.draft",
 	callback = function()
 		if config.is_all_nav or config.is_across_files_nav then
-			require("draft.core.nav_rule").show_edged_files()
+			vim.defer_fn(function()
+				require("draft.core.nav_rule").show_edged_files()
+			end, 50)
 		end
 	end,
 })
-
 vim.api.nvim_create_autocmd({ "FileType" }, {
 	group = group,
 	pattern = "draft",
