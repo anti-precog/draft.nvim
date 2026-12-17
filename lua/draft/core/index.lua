@@ -44,6 +44,19 @@ function M.load()
 	return read_index(index_path)
 end
 
+function M.all_files()
+	local data = M.load()
+	if not data then
+		return {}
+	end
+
+	local result = {}
+	for _, name in ipairs(data.files) do
+		table.insert(result, full_path(data.root, name))
+	end
+	return result
+end
+
 function M.prev_file()
 	local data = M.load()
 	if not data then

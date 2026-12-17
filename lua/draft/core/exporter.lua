@@ -1,4 +1,5 @@
 local regex = require("draft.config.regex")
+local index = require("draft.core.index")
 local config = require("draft.config.core").exporter
 
 local function collect_lines(lines, raw)
@@ -40,6 +41,20 @@ local function collect_lines(lines, raw)
 	return out
 end
 
+local function merge_all(output_path, raw)
+	local merged = {}
+
+	for _, path in ipairs(index.all_files()) do
+		local lines = vim.fn.readfile(path)
+		for _, line in ipairs(collect_lines(lines, raw)) do
+			table.insert(merged, line)
+		end
+	end
+
+	vim.fn.writefile(merged, output_path)
+	vim.fn.setfperm(output_path, "rw-r--r--")
+end
+
 local function export(output_path, raw)
 	local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
 	local result_lines = collect_lines(lines, raw)
@@ -48,20 +63,26 @@ local function export(output_path, raw)
 	vim.fn.setfperm(output_path, "rw-r--r--")
 end
 
+local function default_output_name(ext)
+	local name = vim.fn.expand("%:t:r")
+	if name == "" then
+		name = "file"
+	end
+	return name .. "_output" .. ext
+end
+
 local M = {}
 
---TODO: consider to reprogram:
--- DraftMergeTOC
--- DraftExportRaw
 function M.comments()
-	vim.api.nvim_create_user_command("ExportDraft", function(opts)
-		export(opts.args ~= "" and opts.args or "output.draft", false)
+	vim.api.nvim_create_user_command("Export", function(opts)
+		export(opts.args ~= "" and opts.args or default_output_name(".txt"), true)
 	end, {
 		nargs = "?",
 		complete = "file",
 	})
-	vim.api.nvim_create_user_command("ExportRaw", function(opts)
-		export(opts.args ~= "" and opts.args or "output.txt", true)
+
+	vim.api.nvim_create_user_command("MergeDraft", function(opts)
+		merge_all(opts.args ~= "" and opts.args or "merged.draft", false)
 	end, {
 		nargs = "?",
 		complete = "file",
