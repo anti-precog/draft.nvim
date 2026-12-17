@@ -2,6 +2,8 @@
 local utils = require("draft.utils")
 local index = require("draft.core.index")
 
+local ns = vim.api.nvim_create_namespace("draft_edge_virt_text")
+
 local function is_on_first_line()
 	return utils.get_cursor_line_nr() == 1
 end
@@ -33,24 +35,6 @@ local function is_on_last_wrap_line()
 	return cursor_screen_pos.row == last_symbol_pos.row
 end
 
-local function get_dir()
-	return vim.fn.expand("%:p:h")
-end
-
-local function get_filename()
-	return vim.fn.expand("%:t")
-end
-
-local function get_page(filename)
-	return tonumber(filename:match("(%d+)"))
-end
-
-local function load_page(filename, number)
-	local full_path = get_dir() .. "/" .. filename:gsub("(%d+)", tostring(number), 1)
-	vim.cmd("argadd " .. vim.fn.fnameescape(full_path))
-	vim.cmd("edit " .. vim.fn.fnameescape(full_path))
-end
-
 local function open_file(path)
 	if not path then
 		print("No page in index")
@@ -61,17 +45,6 @@ local function open_file(path)
 	vim.cmd("edit " .. escaped)
 end
 
-local function select_page()
-	local num = tonumber(vim.fn.input("number: "))
-	vim.cmd("redraw!")
-	if not num then
-		print("Give correct number of file.")
-		return
-	end
-	local filename = get_filename()
-	load_page(filename, num)
-end
-
 local function turn_page()
 	open_file(index.next_file())
 end
@@ -80,88 +53,17 @@ local function return_page()
 	open_file(index.prev_file())
 end
 
-local ns = vim.api.nvim_create_namespace("draft_edge_virt_text")
-local attached = {}
-
-local function set_topfill(bufnr, lines_count)
-	local win = vim.fn.bufwinid(bufnr)
-	if win == -1 then
-		return
-	end
-	vim.fn.win_execute(win, string.format("lua vim.fn.winrestview({ topfill = %d })", lines_count))
-end
-
-local function render(bufnr)
-	bufnr = bufnr == 0 and vim.api.nvim_get_current_buf() or bufnr
-	if not vim.api.nvim_buf_is_valid(bufnr) then
-		return
-	end
-
-	vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
-
-	if vim.api.nvim_get_current_buf() ~= bufnr then
-		return
-	end
-
-	local last_line = math.max(0, vim.api.nvim_buf_line_count(bufnr) - 1)
-	local top_count = 0
-
-	if is_on_first_line() then
-		local top_text = index.prev_file()
-		if top_text and top_text ~= "" then
-			top_count = 1
-			vim.api.nvim_buf_set_extmark(bufnr, ns, 0, 0, {
-				virt_lines = { { { "@" .. top_text, "Comment" } } },
-				virt_lines_above = true,
-			})
-		end
-	elseif is_on_last_line() then
-		local bottom_text = index.next_file()
-		if bottom_text and bottom_text ~= "" then
-			vim.api.nvim_buf_set_extmark(bufnr, ns, last_line, 0, {
-				virt_lines = { { { "@" .. bottom_text, "Comment" } } },
-				virt_lines_above = false,
-			})
-		end
-	end
-
-	set_topfill(bufnr, top_count)
-end
-
 -- A submodule for files navigations
 local M = {}
 
-function M.show_edged_files()
-	local bufnr = vim.api.nvim_get_current_buf()
-	render(bufnr)
-
-	if attached[bufnr] then
-		return
-	end
-	attached[bufnr] = true
-
-	vim.api.nvim_create_autocmd({ "BufEnter", "CursorMoved", "TextChanged", "TextChangedI" }, {
-		buffer = bufnr,
-		callback = function()
-			render(bufnr)
-		end,
-	})
-end
-
 function M.commands()
-	vim.api.nvim_buf_create_user_command(0, "SelectPage", function()
-		select_page()
-	end, {
-		desc = "Create or open a file with selected number",
-	})
-
-	vim.api.nvim_buf_create_user_command(0, "NextPage", function()
+	vim.api.nvim_buf_create_user_command(0, "DraftNextPage", function()
 		turn_page()
 	end, {
 		desc = "Go to next page",
 	})
 
-	vim.api.nvim_buf_create_user_command(0, "PrevPage", function()
+	vim.api.nvim_buf_create_user_command(0, "DraftPrevPage", function()
 		return_page()
 	end, {
 		desc = "Go to prev page",
@@ -181,14 +83,14 @@ end
 function M.try_turn_page_keymaps()
 	vim.keymap.set("n", "j", function()
 		if is_on_last_line() then
-			return "<cmd>NextPage<CR>"
+			return "<cmd>DraftNextPage<CR>"
 		end
 		return "j"
 	end, { expr = true, buffer = 0 })
 
 	vim.keymap.set("n", "k", function()
 		if is_on_first_line() then
-			return "<cmd>PrevPage<CR>"
+			return "<cmd>DraftPrevPage<CR>"
 		end
 		return "k"
 	end, { expr = true, buffer = 0 })
@@ -197,17 +99,46 @@ end
 function M.try_turn_page_wrap_lines_keymaps()
 	vim.keymap.set("n", "j", function()
 		if is_on_last_wrap_line() then
-			return "<cmd>NextPage<CR>"
+			return "<cmd>DraftNextPage<CR>"
 		end
 		return vim.v.count == 0 and "gj" or "j"
 	end, { expr = true, buffer = 0 })
 
 	vim.keymap.set("n", "k", function()
 		if is_on_first_wrap_line() then
-			return "<cmd>PrevPage<CR>"
+			return "<cmd>DraftPrevPage<CR>"
 		end
 		return vim.v.count == 0 and "gk" or "k"
 	end, { expr = true, buffer = 0 })
+end
+
+function M.show_edged_files()
+	local bufnr = vim.api.nvim_get_current_buf()
+	vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
+
+	local last_line = math.max(0, vim.api.nvim_buf_line_count(bufnr) - 1)
+	local topfill = 0
+
+	if is_on_first_line() then
+		local prev_path = index.prev_file()
+		if prev_path and prev_path ~= "" then
+			topfill = 1
+			vim.api.nvim_buf_set_extmark(bufnr, ns, 0, 0, {
+				virt_lines = { { { "@" .. prev_path, "Comment" } } },
+				virt_lines_above = true,
+			})
+		end
+	elseif is_on_last_line() then
+		local next_path = index.next_file()
+		if next_path and next_path ~= "" then
+			vim.api.nvim_buf_set_extmark(bufnr, ns, last_line, 0, {
+				virt_lines = { { { "@" .. next_path, "Comment" } } },
+				virt_lines_above = false,
+			})
+		end
+	end
+
+	vim.fn.winrestview({ topfill = topfill })
 end
 
 return M
