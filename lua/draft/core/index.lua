@@ -42,6 +42,49 @@ local function read_index(index_path)
 	return index
 end
 
+function M.all_files(file_path)
+	local index_path = find_file_index(file_path)
+	local index = read_index(index_path)
+	if not index then
+		return {}
+	end
+
+	local paths = {}
+	for _, name in ipairs(index.files) do
+		table.insert(paths, full_path(index.root, name))
+	end
+
+	return paths
+end
+
+function M.prev_file_name(file_path)
+	local index_path = find_file_index(file_path)
+	local index = read_index(index_path)
+	if not index then
+		return nil
+	end
+
+	for i, name in ipairs(index.files) do
+		if full_path(index.root, name) == file_path then
+			return index.files[i - 1]
+		end
+	end
+end
+
+function M.next_file_name(file_path)
+	local index_path = find_file_index(file_path)
+	local index = read_index(index_path)
+	if not index then
+		return nil
+	end
+
+	for i, name in ipairs(index.files) do
+		if full_path(index.root, name) == file_path then
+			return index.files[i + 1]
+		end
+	end
+end
+
 function M.prev_file(file_path)
 	local index_path = find_file_index(file_path)
 	local index = read_index(index_path)

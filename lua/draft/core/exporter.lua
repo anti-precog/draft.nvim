@@ -1,3 +1,4 @@
+local utils = require("draft.utils")
 local regex = require("draft.config.regex")
 local index = require("draft.core.index")
 local config = require("draft.config.core").exporter
@@ -40,11 +41,12 @@ local function collect_lines(lines, raw)
 
 	return out
 end
---[[
+
 local function merge_all(output_path, raw)
 	local merged = {}
 
-	for _, path in ipairs(index.all_files()) do
+	local file_path = utils.current_file_path()
+	for _, path in ipairs(index.all_files(file_path)) do
 		local lines = vim.fn.readfile(path)
 		for _, line in ipairs(collect_lines(lines, raw)) do
 			table.insert(merged, line)
@@ -53,7 +55,7 @@ local function merge_all(output_path, raw)
 
 	vim.fn.writefile(merged, output_path)
 	vim.fn.setfperm(output_path, "rw-r--r--")
-end]]
+end
 
 local function export(output_path, raw)
 	local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
@@ -80,14 +82,12 @@ function M.comments()
 		nargs = "?",
 		complete = "file",
 	})
-	--[[
 	vim.api.nvim_create_user_command("MergeDraft", function(opts)
 		merge_all(opts.args ~= "" and opts.args or "merged.draft", false)
 	end, {
 		nargs = "?",
 		complete = "file",
 	})
-	]]
 end
 
 return M
