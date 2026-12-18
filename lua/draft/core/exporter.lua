@@ -6,7 +6,7 @@ local config = require("draft.config.core").exporter
 local function collect_lines(lines, raw)
 	local out = {}
 
-	for _, line in ipairs(lines) do
+	for line_nr, line in ipairs(lines) do
 		if line:match(regex.FOOTER) then
 			break
 		elseif line:match(regex.PARAGRAPH) then
@@ -22,20 +22,18 @@ local function collect_lines(lines, raw)
 			if raw then
 				title = line:sub(2)
 			end
-			if config.separate_headers then
-				table.insert(out, title)
+			if not config.separate_paragraphs then
 				table.insert(out, "")
-			else
-				table.insert(out, title)
 			end
+			table.insert(out, title)
+			table.insert(out, "")
 		elseif line:match(regex.ASTERISK) then
 			local asterisk = vim.trim(line)
-			if config.separate_headers then
-				table.insert(out, asterisk)
+			if not config.separate_paragraphs then
 				table.insert(out, "")
-			else
-				table.insert(out, asterisk)
 			end
+			table.insert(out, asterisk)
+			table.insert(out, "")
 		end
 	end
 
