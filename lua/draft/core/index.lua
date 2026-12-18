@@ -1,9 +1,17 @@
+local utils = require("draft.utils")
 local M = {}
 
 local cache = {} -- [index_path] = { mtime = number, root = string, files = { ... } }
 
-local function current_file()
-	return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":p")
+local function find_file_index(file_path)
+	local current_dir = utils.get_file_dir(file_path)
+	local matches = vim.fs.find("index", {
+		path = current_dir,
+		upward = true,
+		type = "file",
+	})
+
+	return matches[1]
 end
 
 local function full_path(root, name)
@@ -12,9 +20,9 @@ end
 
 local function read_index(index_path)
 	local mtime = vim.fn.getftime(index_path)
-	local item = cache[index_path]
-	if item and item.mtime == mtime then
-		return item
+	local index = cache[index_path]
+	if index and index.mtime == mtime then
+		return index
 	end
 
 	local files = {}
@@ -25,64 +33,41 @@ local function read_index(index_path)
 		end
 	end
 
-	item = {
+	index = {
 		mtime = mtime,
 		root = vim.fn.fnamemodify(index_path, ":h"),
 		files = files,
 	}
-	cache[index_path] = item
-	return item
+	cache[index_path] = index
+	return index
 end
 
-function M.load()
-	local file = current_file()
-	local start_dir = file ~= "" and vim.fn.fnamemodify(file, ":h") or vim.fn.getcwd()
-	local index_path = vim.fs.find("index", { path = start_dir, upward = true, type = "file" })[1]
-	if not index_path then
-		return nil
-	end
-	return read_index(index_path)
-end
-
-function M.all_files()
-	local data = M.load()
-	if not data then
-		return {}
-	end
-
-	local result = {}
-	for _, name in ipairs(data.files) do
-		table.insert(result, full_path(data.root, name))
-	end
-	return result
-end
-
-function M.prev_file()
-	local data = M.load()
-	if not data then
+function M.prev_file(file_path)
+	local index_path = find_file_index(file_path)
+	local index = read_index(index_path)
+	if not index then
 		return nil
 	end
 
-	local current = current_file()
-	for i, name in ipairs(data.files) do
-		if full_path(data.root, name) == current then
-			local target = data.files[i - 1]
-			return target and full_path(data.root, target) or nil
+	for i, name in ipairs(index.files) do
+		if full_path(index.root, name) == file_path then
+			local target = index.files[i - 1]
+			return target and full_path(index.root, target) or nil
 		end
 	end
 end
 
-function M.next_file()
-	local data = M.load()
-	if not data then
+function M.next_file(file_path)
+	local index_path = find_file_index(file_path)
+	local index = read_index(index_path)
+	if not index then
 		return nil
 	end
 
-	local current = current_file()
-	for i, name in ipairs(data.files) do
-		if full_path(data.root, name) == current then
-			local target = data.files[i + 1]
-			return target and full_path(data.root, target) or nil
+	for i, name in ipairs(index.files) do
+		if full_path(index.root, name) == file_path then
+			local target = index.files[i + 1]
+			return target and full_path(index.root, target) or nil
 		end
 	end
 end

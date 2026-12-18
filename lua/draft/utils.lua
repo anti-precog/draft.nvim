@@ -1,6 +1,14 @@
 ---@class Utils
 local M = {}
 
+function M.current_file_path()
+	return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":p")
+end
+
+function M.get_file_dir(file_path)
+	return vim.fn.fnamemodify(file_path, ":h")
+end
+
 function M.find_footer(buf_id)
 	local lines = vim.api.nvim_buf_get_lines(buf_id, 0, -1, false)
 

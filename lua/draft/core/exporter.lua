@@ -40,7 +40,7 @@ local function collect_lines(lines, raw)
 
 	return out
 end
-
+--[[
 local function merge_all(output_path, raw)
 	local merged = {}
 
@@ -53,7 +53,7 @@ local function merge_all(output_path, raw)
 
 	vim.fn.writefile(merged, output_path)
 	vim.fn.setfperm(output_path, "rw-r--r--")
-end
+end]]
 
 local function export(output_path, raw)
 	local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
@@ -80,13 +80,14 @@ function M.comments()
 		nargs = "?",
 		complete = "file",
 	})
-
+	--[[
 	vim.api.nvim_create_user_command("MergeDraft", function(opts)
 		merge_all(opts.args ~= "" and opts.args or "merged.draft", false)
 	end, {
 		nargs = "?",
 		complete = "file",
 	})
+	]]
 end
 
 return M

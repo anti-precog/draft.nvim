@@ -46,11 +46,13 @@ local function open_file(path)
 end
 
 local function turn_page()
-	open_file(index.next_file())
+	local file_path = utils.current_file_path()
+	open_file(index.next_file(file_path))
 end
 
 local function return_page()
-	open_file(index.prev_file())
+	local file_path = utils.current_file_path()
+	open_file(index.prev_file(file_path))
 end
 
 -- A submodule for files navigations
@@ -119,8 +121,9 @@ function M.show_edged_files()
 	local last_line = math.max(0, vim.api.nvim_buf_line_count(bufnr) - 1)
 	local topfill = 0
 
+	local file_path = utils.current_file_path()
 	if is_on_first_line() then
-		local prev_path = index.prev_file()
+		local prev_path = index.prev_file(file_path)
 		if prev_path and prev_path ~= "" then
 			topfill = 1
 			vim.api.nvim_buf_set_extmark(bufnr, ns, 0, 0, {
@@ -129,7 +132,7 @@ function M.show_edged_files()
 			})
 		end
 	elseif is_on_last_line() then
-		local next_path = index.next_file()
+		local next_path = index.next_file(file_path)
 		if next_path and next_path ~= "" then
 			vim.api.nvim_buf_set_extmark(bufnr, ns, last_line, 0, {
 				virt_lines = { { { "@" .. next_path, "Comment" } } },
