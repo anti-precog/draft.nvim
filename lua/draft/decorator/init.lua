@@ -1,7 +1,6 @@
 local utils = require("draft.utils")
 local temp = require("draft.config")
 local config = require("draft.config.decorator")
-local typo_config = require("draft.config.decorator").typography
 
 ---@type Decorator
 local decorator
@@ -152,7 +151,7 @@ if temp.has_parser then
 	})
 end
 
-if typo_config.center_asterisk or typo_config.center_title then
+if config.center_asterisk or config.center_title then
 	vim.api.nvim_create_autocmd("FileType", {
 		group = group,
 		pattern = "draft",
@@ -163,7 +162,7 @@ if typo_config.center_asterisk or typo_config.center_title then
 	})
 end
 
-if typo_config.rule231 then
+if config.rule231 then
 	require("draft.decorator.steps.231").commands()
 end
 

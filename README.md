@@ -143,32 +143,25 @@ Defualt options:
 
 	-- Export file without meta or as a raw file
 	exporter = { -- WARN: Experimantal feature
-		separate_headers = true,
 		separate_paragraphs = false,
 	},
 
-	meta = {
-		align_context = true,
-		group_frames = true,
+	-- Configuration for typography module
+	indent_size = 4,
+	center_asterisk = true,
+	center_title = true,
+	align_context = true,
+	group_frames = true,
+
+	dictionaries = { -- WARN: work in progress
+		--name = "path.txt",
 	},
 
-	-- Configuration for typography module
-	typography = {
-		indent_size = 4,
-		center_asterisk = true,
-		center_title = true,
-		align_context = true,
-		group_frames = true,
-
-		dictionaries = { -- WARN: work in progress
-			--name = "path.txt",
-		},
-		rule231 = {
-			last = "@markup.underline",
-			one = "@markup.strong",
-			two = "@none",
-			three = "@comment",
-		},
+	rule231 = {
+		last = "@markup.underline",
+		one = "@markup.strong",
+		two = "@none",
+		three = "@comment",
 	},
 
 }

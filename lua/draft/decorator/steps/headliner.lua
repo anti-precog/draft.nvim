@@ -1,4 +1,4 @@
-local global = require("draft.config.decorator")
+local config = require("draft.config.decorator")
 
 local utils = require("draft.utils")
 local regex = require("draft.config.regex")
@@ -34,7 +34,7 @@ local function make_right()
 	end
 
 	local space = string.rep(" ", length)
-	vim.api.nvim_buf_set_extmark(selected_line.buf_id, global.namespace, selected_line.row_id, 0, {
+	vim.api.nvim_buf_set_extmark(selected_line.buf_id, config.namespace, selected_line.row_id, 0, {
 		virt_text = { { space, "NonText" } },
 		virt_text_pos = "inline",
 		hl_mode = "combine",
@@ -56,7 +56,7 @@ local function make_center()
 	end
 
 	local space = string.rep(" ", length)
-	vim.api.nvim_buf_set_extmark(selected_line.buf_id, global.namespace, selected_line.row_id, 0, {
+	vim.api.nvim_buf_set_extmark(selected_line.buf_id, config.namespace, selected_line.row_id, 0, {
 		virt_text = { { space, "NonText" } },
 		virt_text_pos = "inline",
 		hl_mode = "combine",
@@ -64,7 +64,7 @@ local function make_center()
 end
 
 local function clear_line()
-	selected_line:clear(global.namespace)
+	selected_line:clear(config.namespace)
 end
 
 -- A submodule to decorate titles and asterisks

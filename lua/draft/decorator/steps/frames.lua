@@ -1,4 +1,4 @@
-local global = require("draft.config.decorator")
+local config = require("draft.config.decorator")
 local utils = require("draft.utils")
 local regex = require("draft.config.regex")
 local selected_line = require("draft.decorator.line")
@@ -27,7 +27,7 @@ local function draw_line(line_pattern)
 	local fill = string.rep(line_pattern, length)
 	local col = #selected_line.text
 
-	vim.api.nvim_buf_set_extmark(selected_line.buf_id, global.namespace, selected_line.row_id, col, {
+	vim.api.nvim_buf_set_extmark(selected_line.buf_id, config.namespace, selected_line.row_id, col, {
 		virt_text = {
 			{ " ", "NonText" },
 			{ fill, "@comment" },

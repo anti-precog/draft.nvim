@@ -1,5 +1,5 @@
-local global = require("draft.config.decorator")
-local global_dicts = require("draft.config.decorator").typography.dictionaries
+local config = require("draft.config.decorator")
+local global_dicts = config.dictionaries
 
 local selected_line = require("draft.decorator.line")
 
@@ -72,7 +72,7 @@ function M.try_highlight()
 					if is_boundary(text, s - 1) and is_boundary(text, e + 1) then
 						vim.api.nvim_buf_add_highlight(
 							selected_line.buf_id,
-							global.namespace,
+							config.namespace,
 							hl_group,
 							selected_line.row_id,
 							s - 1,

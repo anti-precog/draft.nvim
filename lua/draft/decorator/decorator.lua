@@ -1,8 +1,7 @@
 ---@alias NextStep boolean Continue or break next step
 
 local temp = require("draft.config")
-local global = require("draft.config.decorator")
-local typo_config = require("draft.config.decorator").typography
+local config = require("draft.config.decorator")
 local selected_line = require("draft.decorator.line")
 
 ---@type table<number, fun()> All implemented decoration steps
@@ -26,14 +25,14 @@ end
 local M = {}
 
 function M.clear_decoration()
-	selected_line:clear(global.namespace)
+	selected_line:clear(config.namespace)
 end
 
 ---@param buf_id integer buffer handle
 ---@param begin_row_id integer begin row to start clearing
 ---@param end_row_id integer end row to stop clearing
 function M.clear_decoration_for_range(buf_id, begin_row_id, end_row_id)
-	vim.api.nvim_buf_clear_namespace(buf_id, global.namespace, begin_row_id, end_row_id + 1)
+	vim.api.nvim_buf_clear_namespace(buf_id, config.namespace, begin_row_id, end_row_id + 1)
 end
 
 -- Set current line to decorate
@@ -71,28 +70,28 @@ end
 function M.init()
 	-- PERF: for best performance: the fastest and next the most common steps shoud be first
 	-- reason: some of steps stops rest in the queue
-	if typo_config.align_context then
+	if config.align_context then
 		add_step(require("draft.decorator.steps.headliner").try_set_context)
 		add_post_CR_step(require("draft.decorator.steps.headliner").try_reset_context)
 	end
-	if typo_config.center_title then
+	if config.center_title then
 		add_step(require("draft.decorator.steps.headliner").try_center_title)
 		add_post_CR_step(require("draft.decorator.steps.headliner").try_recenter_title)
 	end
-	if typo_config.center_asterisk then
+	if config.center_asterisk then
 		add_step(require("draft.decorator.steps.headliner").try_center_asterisk)
 		add_post_CR_step(require("draft.decorator.steps.headliner").try_recenter_asterisk)
 	end
-	if temp.has_parser and typo_config.group_frames then
+	if temp.has_parser and config.group_frames then
 		add_step(require("draft.decorator.steps.frames").try_set_frame_line)
 	end
-	if typo_config.indent_size > 0 then
+	if config.indent_size > 0 then
 		add_step(require("draft.decorator.steps.indenter").try_make_indent_by_regex)
 	end
 
 	add_step(require("draft.decorator.steps.marker").try_highlight)
 
-	if typo_config.rule231 then
+	if config.rule231 then
 		add_step(require("draft.decorator.steps.231").try_highlight)
 	end
 	return M

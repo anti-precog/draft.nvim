@@ -1,10 +1,9 @@
-local global = require("draft.config.decorator")
+local config = require("draft.config.decorator")
 local utils = require("draft.utils")
-local typo_config = require("draft.config.decorator").typography
 local selected_line = require("draft.decorator.line")
 
 ---@type string Represents indent
-local space = string.rep(" ", typo_config.indent_size)
+local space = string.rep(" ", config.indent_size)
 
 ---@return boolean is_comment Is actual decorated line commend
 local function is_comment()
@@ -23,7 +22,7 @@ local function is_correct_node()
 end
 
 local function make_indent()
-	vim.api.nvim_buf_set_extmark(selected_line.buf_id, global.namespace, selected_line.row_id, 0, {
+	vim.api.nvim_buf_set_extmark(selected_line.buf_id, config.namespace, selected_line.row_id, 0, {
 		virt_text = { { space, "NonText" } },
 		virt_text_pos = "inline",
 		hl_mode = "combine",

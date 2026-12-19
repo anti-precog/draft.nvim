@@ -1,7 +1,7 @@
-local global = require("draft.config.decorator")
+local config = require("draft.config.decorator")
 local regex = require("draft.config.regex")
 local selected_line = require("draft.decorator.line")
-local config = require("draft.config.decorator").typography.rule231
+local rule231 = config.rule231
 
 -- Sprawdza, czy bieżąca linia to zwykły akapit (nie zaczyna się od spacji, tabulatora, '-' ani '_')
 local function is_paragraph()
@@ -40,7 +40,7 @@ end
 
 -- Tymczasowo usuwa reguły (speech) i (quote) z zapytań highlight Treesittera dla języka 'draft'
 local function clear_dialogs()
-	if not global.has_parser then
+	if not config.has_parser then
 		return
 	end
 
@@ -62,7 +62,7 @@ end
 
 -- Przywraca domyślne zapytania highlight Treesittera dla języka 'draft'
 local function restore_dialogs()
-	if global.has_parser then
+	if config.has_parser then
 		vim.treesitter.query.set("draft", "highlights", nil)
 		vim.treesitter.stop(0)
 		vim.treesitter.start(0)
@@ -109,7 +109,7 @@ function M.try_highlight()
 	end
 
 	local buf = selected_line.buf_id
-	local ns = global.namespace
+	local ns = config.namespace
 	local row = selected_line.row_id
 	-- Zapamiętuje zakres ostatniego słowa w całym akapicie (w kolumnach bajtowych 0-based)
 	local para_last_col_start, para_last_col_end
@@ -135,7 +135,7 @@ function M.try_highlight()
 			if not (first_start and last_start) then
 				vim.api.nvim_buf_set_extmark(buf, ns, row, base_col, {
 					end_col = content_end,
-					hl_group = config.three,
+					hl_group = rule231.three,
 				})
 			else
 				local first_col_start = base_col + first_start - 1
@@ -147,7 +147,7 @@ function M.try_highlight()
 				if first_col_start > base_col then
 					vim.api.nvim_buf_set_extmark(buf, ns, row, base_col, {
 						end_col = first_col_start,
-						hl_group = config.three,
+						hl_group = rule231.three,
 					})
 				end
 
@@ -155,7 +155,7 @@ function M.try_highlight()
 				if last_col_start > first_col_end then
 					vim.api.nvim_buf_set_extmark(buf, ns, row, first_col_end, {
 						end_col = last_col_start,
-						hl_group = config.three,
+						hl_group = rule231.three,
 					})
 				end
 
@@ -163,7 +163,7 @@ function M.try_highlight()
 				if content_end > last_col_end then
 					vim.api.nvim_buf_set_extmark(buf, ns, row, last_col_end, {
 						end_col = content_end,
-						hl_group = config.three,
+						hl_group = rule231.three,
 					})
 				end
 
@@ -171,14 +171,14 @@ function M.try_highlight()
 				if first_col_start ~= last_col_start then
 					vim.api.nvim_buf_set_extmark(buf, ns, row, first_col_start, {
 						end_col = first_col_end,
-						hl_group = config.two,
+						hl_group = rule231.two,
 					})
 				end
 
 				-- Ostatnie słowo bieżącego zdania
 				vim.api.nvim_buf_set_extmark(buf, ns, row, last_col_start, {
 					end_col = last_col_end,
-					hl_group = config.one,
+					hl_group = rule231.one,
 				})
 
 				-- Aktualizuje kandydata na ostatnie słowo całego akapitu
@@ -199,7 +199,7 @@ function M.try_highlight()
 	if para_last_col_start and para_last_col_end then
 		vim.api.nvim_buf_set_extmark(buf, ns, row, para_last_col_start, {
 			end_col = para_last_col_end,
-			hl_group = config.last,
+			hl_group = rule231.last,
 			priority = 200,
 		})
 	end
